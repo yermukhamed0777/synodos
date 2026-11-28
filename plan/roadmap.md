@@ -6,7 +6,7 @@ Three horizons. Every milestone is split into **Intelligence** (what the assista
 
 ## 1. Short term — next concrete steps
 
-These are the steps the assistant takes next, in order. Priority chosen by the user on 2026-11-25: **hardening first**. On 2026-11-26 the user re-authorised the publish phase: `P1-1` (CI quality gate) and `P1-2` (public-repo scaffolding) are now **OPEN — re-authorised 2026-11-26**, as listed in `backlog.md`. This is local work only — no push, publication or spend without final explicit confirmation.
+These were the steps the assistant took, in order; all are now `DONE (2026-11-26)` and the freeze is published. Priority chosen by the user on 2026-11-25: **hardening first**. On 2026-11-26 the user re-authorised the publish phase; `P1-1` (CI quality gate) and `P1-2` (public-repo scaffolding) are now `DONE (2026-11-26)`, and the freeze was published to GitHub Pages. Any further push, publication or spend still requires final explicit owner confirmation.
 
 **1. Repair the local verification path.** (`P0-1`, `P0-2`)
 - **Intelligence:** replace `next lint` in `package.json:10` (removed in Next 16) with a working lint/typecheck path; add `typecheck` and `test` scripts; write the first unit tests around pure functions in `lib/itineraries.ts:130-150,156-190` and `lib/feasibility.ts:62-119`.
@@ -28,8 +28,8 @@ These are the steps the assistant takes next, in order. Priority chosen by the u
 - **Human:** decide whether local-only persistence is sufficient or accounts are required (accounts imply privacy work).
 - **Done when:** a generated plan survives reload without error, or the UI/README no longer claim saving works.
 
-**5. Close the dependency and privacy exposure.** (`P0-7`, `P0-8`) — code changes first; publishing scaffolding re-authorised 2026-11-26 (`P1-2`).
-- **Intelligence:** evaluate and apply the Next.js upgrade suggested by `npm audit` (`next@16.4.6`, currently pinned at `16.2.9` in `package.json:13`); make the FormSubmit endpoint configurable, re-enable CAPTCHA (`WaitlistForm.tsx:7,34`), add consent + privacy-link UI.
+**5. Close the dependency and privacy exposure.** (`P0-7`, `P0-8`) — code changes first; publishing scaffolding completed 2026-11-26 (`P1-2`, `DONE`).
+- **Intelligence:** evaluate and apply the Next.js upgrade suggested by `npm audit` (`P0-7` completed 2026-11-26: `next@16.4.6`; `npm audit` reports 0 vulnerabilities); make the FormSubmit endpoint configurable, re-enable CAPTCHA (`WaitlistForm.tsx:7,34`), add consent + privacy-link UI.
 - **Human:** choose the email processor and sign the DPA; accept or reject the residual risk in writing; provide the privacy-policy text.
 - **Done when:** `npm audit` exits 0 or a signed risk note is appended to `decisions.md`; no personal address is hard-coded in tracked source; the form cannot submit without consent; build still exits 0.
 
@@ -63,7 +63,7 @@ These are the steps the assistant takes next, in order. Priority chosen by the u
 
 **Shape.** An AI-assisted but solver-governed trip companion: a verified place graph, deterministic day planning, in-trip disruption handling and a clean handoff to bookings. Deployment posture: static/PWA client (current `output: 'export'` at `next.config.ts:6`) plus an optional self-hosted API for LLM, eval and partner inventory — never a dependency on runtime secrets in the client. Business model: proprietary paid product (user decision 2026-11-25), likely B2C subscription plus B2B white-label; exact pricing is a Human decision.
 
-- **Intelligence:** build the server-side planner API and eval loop; add PWA/offline support (`lib/site.ts:10` currently claims "lives on your phone" with no manifest); implement feature flags, observability and product analytics with consent; maintain the on-prem/desktop package; keep CI supply-chain checks current.
+- **Intelligence:** build the server-side planner API and eval loop; add PWA/offline support (no manifest or service worker exists today); implement feature flags, observability and product analytics with consent; maintain the on-prem/desktop package; keep CI supply-chain checks current.
 - **Human:** set pricing and terms, sign partners and DPAs, choose jurisdictions and data residency, record launch demos, decide open-source vs closed-source publication of any component, and fund the operation.
 - **Quantitative exit criteria (targets, not measured):** ≥1,000 paying subscribers; ≥40% 30-day retention; ≥3 live partner cities; ≥99% of displayed stops with a source and checked-at date; p95 plan generation < 2 s; cost per plan < $0.05; zero critical `npm audit` findings; signed releases on all three desktop platforms.
 
@@ -71,12 +71,12 @@ These are the steps the assistant takes next, in order. Priority chosen by the u
 
 ## 7. CV-ready finish and verification (2026-11-26 mandate)
 
-Supersedes the 2026-11-25 publish-skip decision. All items in this section are `DONE (2026-11-26)` for local work, verified by exact commands in `progress.md`; the real-user pilot remains human and unstarted. Nothing was pushed or published.
+Supersedes the 2026-11-25 publish-skip decision. All items in this section are `DONE (2026-11-26)` and verified by exact commands in `progress.md`. The freeze was published on 2026-11-26 (`F1-6`); the real-user pilot, signed desktop installers and owner decisions remain human and pending.
 
 **7a. Hardening to the human boundary.** (`P0-11`, `P1-1`, `P1-2`)
 - **Intelligence:** env-gated waitlist endpoint with explicit consent and a static privacy page; CI gate `npm ci → typecheck → lint → test → build`; proprietary-notice scaffolding (LICENSE notice, THIRD_PARTY_NOTICES, CONTRIBUTING, CHANGELOG, CI badge).
 - **Human:** supply the real waitlist endpoint and privacy text, accept dependency risk in writing, approve the notice wording; run the pilot and real interviews.
-- **Done when:** the form cannot submit without consent or an endpoint; a deliberately failing test blocks the Pages job; scaffolding files exist and are linked from `README.md`; no push/publication/spend without final explicit confirmation.
+- **Done when:** the form cannot submit without consent or an endpoint; a deliberately failing test blocks the Pages job; scaffolding files exist and are linked from `README.md`; publication occurred only after explicit owner approval, and further publication/spend requires the same.
 
 **7b. Verification matrix and reproducible artifacts.** (`V1-1`, `V1-2`, `V1-3`)
 - **Intelligence:** record exact commands/results in `progress.md`; script the artifact check for root-path and `/synodos` subpath variants; add a browser smoke test driven by `playwright-core` against locally installed Edge/Chrome.
@@ -85,7 +85,7 @@ Supersedes the 2026-11-25 publish-skip decision. All items in this section are `
 
 **7c. CV-ready finish and pilot handoff.** (`CV-1`, `CV-2`, `CV-3`, `CV-4`)
 - **Intelligence:** rewrite `README.md` and add the CV docs; capture a deterministic walkthrough whose gitignored fixtures reproduce byte-identically; emit only allowlisted event names + timestamp with no user text and no network; write the pilot handoff doc.
-- **Human:** run the seven-day pilot, real interviews, real waitlist signups and partner conversations; give final explicit confirmation before any push/publish/spend.
+- **Human:** run the seven-day pilot, real interviews, real waitlist signups and partner conversations; give final explicit confirmation before any further push/publish/spend.
 - **Done when:** all five docs exist and every claim maps to a file:line or a recorded command; the event harness test proves no content and no network egress; the handoff doc lists human steps as unstarted targets.
 
 ---
@@ -98,15 +98,15 @@ For each job: current choice, credible alternatives, watch-out. **Selection rule
 |---|---|---|---|
 | Static hosting | GitHub Pages (`deploy-pages.yml`) | Vercel, Netlify, Cloudflare Pages | `basePath: '/synodos'` (`next.config.ts:9`) is baked into every asset URL; custom domains need a deliberate config change. |
 | Server DB / vector | none (curated TS data) | Supabase Postgres + pgvector, Neon, PlanetScale, Turso | Static export has no server runtime; any DB needs a separate API and new privacy surface. |
-| Auth | none | Supabase Auth, Clerk, Auth0 | Adds PII and DPA obligations that the current consent-free form does not meet. |
+| Auth | none | Supabase Auth, Clerk, Auth0 | Adds PII and DPA obligations beyond the current consent-gated waitlist. |
 | Storage / CDN | local WebP in `public/` | Cloudflare R2, S3, GitHub Releases | `output: 'export'` has no Next image-optimization server; do not assume `/_next/image`. |
 | Edge functions | none | Vercel Edge, Cloudflare Workers | Not hostable inside the current Pages project; would split the deploy story. |
 | Observability | none | Sentry, Axiom, Grafana Cloud | Error telemetry can capture emails; conflicts with "no tracking" unless scoped and disclosed. |
 | Product analytics | none | PostHog, Plausible, Umami | "Private by default — no tracking" (`lib/site.ts:42-47`) must be reconciled before any analytics ships. |
-| AI / eval | none (rule-based score, `Planner.tsx:45-56`) | OpenAI, Anthropic, local Ollama | All "AI companion" copy is currently unimplemented; no key may enter tracked files (`.gitignore:4`). |
+| AI / eval | none (rule-based score, `Planner.tsx:45-56`) | OpenAI, Anthropic, local Ollama | No AI model is implemented; public body copy describes a deterministic planner. No key may enter tracked files (`.gitignore:4`). |
 | Payments | none | Stripe, Lemon Squeezy | Merchant of record and tax handling are Human/legal decisions, not code defaults. |
-| Email | FormSubmit to a personal Gmail (`WaitlistForm.tsx:7`) | Resend, Buttondown, self-hosted SMTP | CAPTCHA is disabled (`:34`); no consent, retention or privacy link exists. |
+| Email | Env-gated waitlist endpoint (none configured by default) | Resend, Buttondown, self-hosted SMTP | The form is disabled until `NEXT_PUBLIC_WAITLIST_ENDPOINT` is set; explicit consent and the privacy page are required; no personal address is tracked. |
 | Docs | `README.md` + `docs/*.md` | GitHub Pages wiki, MkDocs, Docusaurus | `plan/` is internal first; do not publish it without a deliberate decision. |
 | Feature flags | none (build-time only) | Flagsmith, Unleash, env-at-build-time | A static export cannot read runtime flags without a client-side config fetch. |
 | On-prem packaging | Electron serving `out/` | Tauri, Docker, signed Electron | `extraResources.from: '../out'` (`desktop/package.json:29`) silently packages stale/missing output if the root build is skipped; macOS is unsigned (`desktop-release.yml:19-20`). |
-| CI / supply chain | two GitHub Actions workflows | Dependabot/Renovate, Sigstore/cosign, `npm audit` gate | CI currently has **no** lint/test/typecheck step (`deploy-pages.yml:20-31`); npm 11 `allow-scripts` gating was observed locally; no `engines` field exists in either `package.json`. |
+| CI / supply chain | two GitHub Actions workflows with typecheck, lint, unit tests, build, artefact check and browser smoke before deploy | Dependabot/Renovate, Sigstore/cosign, a dedicated `npm audit` gate | CI has no dedicated `npm audit` step; npm 11 `allow-scripts` gating was observed locally. `engines` now pins Node `>=20.19.0`. |

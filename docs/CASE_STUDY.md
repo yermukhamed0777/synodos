@@ -3,8 +3,10 @@
 This is a reproducible case study of the Synodos planning engine as it exists in this checkout. Every
 number below comes from a command run locally or from a command recorded in
 [`plan/progress.md`](../plan/progress.md). Measurements were taken on 2026-11-26 with `HEAD` at
-`87ea728` and the final validation work described in [`plan/progress.md`](../plan/progress.md). There is
-no user study here; see [`docs/PILOT_HANDOFF.md`](PILOT_HANDOFF.md) for the unrun, human-only pilot.
+`87ea728` and the final validation work described in [`plan/progress.md`](../plan/progress.md). The
+freeze was subsequently published; the verified baseline on 2026-11-28 was `3a4c2e2`, a
+plan-log-only commit after the freeze release at `0b42904`. There is no user study here; see
+[`docs/PILOT_HANDOFF.md`](PILOT_HANDOFF.md) for the unrun, human-only pilot.
 
 ## Problem
 

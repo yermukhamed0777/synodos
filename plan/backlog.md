@@ -6,11 +6,11 @@ Ordered, executable tasks. IDs are stable: never renumber, only add, split (e.g.
 
 | Horizon | IDs | Meaning |
 |---|---|---|
-| Short term | `P0-1` … `P0-10`, `P0-11`, `P1-1`, `P1-2`, `V1-1` … `V1-3`, `CV-1` … `CV-4` | Next assistant sessions. Concrete, local, verifiable (`P1-1`/`P1-2` re-authorised 2026-11-26; no push/publish/spend without final confirmation). |
+| Short term | `P0-1` … `P0-10`, `P0-11`, `P1-1`, `P1-2`, `V1-1` … `V1-3`, `CV-1` … `CV-4` | All `DONE (2026-11-26)`; the freeze is published. Any further push, publication or spend requires final explicit confirmation. |
 | Midterm | `M1-1` … `M1-6`, `M2-1` … `M2-3` | Real-world validation, product/team milestones, GTM proof. |
 | Long term | `M3-1` … | Product shape, deployment posture, business model, scale exits. |
 
-Gate: `P1-1` and `P1-2` were **re-authorised 2026-11-26** and are now `DONE (2026-11-26)`; all short-term IDs are done. The next work is human only — see `docs/PILOT_HANDOFF.md`. Do not push, publish or spend without final explicit confirmation.
+Gate: `P1-1` and `P1-2` were **re-authorised 2026-11-26** and are now `DONE (2026-11-26)`; all short-term IDs are done and the freeze is published. The next work is human only — see `docs/PILOT_HANDOFF.md`. Do not push, publish or spend without final explicit confirmation.
 
 ---
 
@@ -195,5 +195,6 @@ Gate: `P1-1` and `P1-2` were **re-authorised 2026-11-26** and are now `DONE (202
   - Surface: `docs/CASE_STUDY.md`, `docs/ARCHITECTURE.md`, `docs/EXAMPLE_ITINERARIES.md`, `docs/DESKTOP.md`, `README.md`.
   - **Done when:** numbers trace to recorded commands; no live-inventory, booking or generative-AI claim; canonical demo URL and deterministic fixtures documented. Verified.
 
-- [ ] **`F1-6` — Owner-only publication of the freeze.** `HUMAN ONLY`
-  - Push, CI watch, GitHub Pages/Vercel deployment confirmation, signed desktop releases and the student pilot. Agent work stops at the boundary in `docs/PILOT_HANDOFF.md`.
+- [ ] **`F1-6` — Owner-only publication of the freeze.** `HUMAN ONLY — PUBLICATION DONE (2026-11-26); REMAINDER PENDING`
+  - Done: freeze commits `e9e366f`, `0f744cf`, `0b42904` pushed; CI run `45824968046` success; Pages deployment `8085910174` success; log-only `3a4c2e2` deployed by run `45845345729` / deployment `8088846628`; live planner `https://yermukhamed0777.github.io/synodos/planner/` returned 200 (18,887 bytes, contains `Build my plan`).
+  - Pending (human only): signed desktop installers, the seven-day student pilot, Vercel domain/redirect/dashboard confirmation, and any further owner decisions. Agent work stops at the boundary in `docs/PILOT_HANDOFF.md`.

@@ -247,3 +247,37 @@ USD-equivalent estimates, deterministic straight-line estimates and curated fact
 Unchanged and human only: Vercel dashboard confirmation, signed desktop installers, the seven-day
 student pilot, and any account/consent decision. The "capped at three days" copy is still current and
 accurate in the source (`Planner.tsx:279`), so no copy change was needed.
+
+## 2026-11-28 — Documentation closeout: reconcile freeze publication status
+
+### What changed
+
+- `plan/README.md`: status snapshot now records the freeze as **published**, with the verified baseline on 2026-11-28 at `3a4c2e2`; the 2026-11-25 baseline numbers and the 2026-11-26 freeze verification results are retained and labelled as historical records.
+- `plan/roadmap.md`: current-status sentences and the expansion-catalogue rows now reflect the completed publication, the CI gates and the env-gated waitlist; the "nothing was pushed or published" claim was removed.
+- `plan/strategy.md`: commercial-posture paragraph now records the proprietary `LICENSE` and the live freeze; the users/positioning rows reflect the shipped 2–3 day cap and consent-gated waitlist; the risk register is explicitly labelled as the 2026-11-25 baseline; resolved open questions and the session-history table were updated.
+- `plan/backlog.md`: horizon map and gate now record all short-term IDs done and the freeze published; `F1-6` records the publication as done while leaving signed installers, the student pilot, Vercel/domain confirmation and further owner decisions pending.
+- `docs/CASE_STUDY.md`: the 2026-11-26 measurement baseline is retained; the note now records that the verified baseline on 2026-11-28 was `3a4c2e2`, a plan-log-only commit after the freeze release at `0b42904`.
+- `plan/progress.md`: this append-only entry.
+- No source, dataset, workflow, dependency, tag, release, licence, Vercel or repository-visibility change. No new usage, conversion, revenue or pricing claim. Earlier `progress.md` and `decisions.md` entries were not rewritten; no `decisions.md` row was added because no direction, scope or cost changed.
+- No new test, lint or build run was performed: no source, dependency or workflow file changed, so the 2026-11-26 freeze verification results remain the latest recorded measurements.
+
+### Exact commands and results
+
+| Command | Result |
+|---|---|
+| `git status --short --branch` (before edits) | `## main...origin/main`, no changes. |
+| `git rev-parse HEAD` | `3a4c2e24e55744b9cbfd59db028a9b012cbac7da`. |
+| `git ls-remote origin refs/heads/main` | `3a4c2e24e55744b9cbfd59db028a9b012cbac7da refs/heads/main` — remote HEAD equals local HEAD. |
+| `git show --stat --oneline 3a4c2e2` | `3a4c2e2 Record push, CI run and Pages deployment in plan log (F1-6)`; `plan/progress.md | 34 ++++++++++++++++++++++++++++++++++`; 1 file changed, 34 insertions. |
+| `gh run list --limit 5 --json databaseId,name,status,conclusion,headSha,createdAt,updatedAt` | Latest run `45845345729` (`Deploy Synodos to GitHub Pages`) `completed/success`, `headSha=3a4c2e2…`, created `2026-11-26T15:04:19Z`, updated `15:05:32Z`; prior run `45824968046` `completed/success`, `headSha=0b42904…`, created `13:00:35Z`, updated `13:01:33Z`. |
+| `gh api "repos/yermukhamed0777/synodos/deployments?environment=github-pages&per_page=3" --jq '.[] | {id, sha, ref, environment, created_at}'` | Deployment `8088846628`, sha `3a4c2e2…`, ref `main`, `github-pages`, created `2026-11-26T15:05:16Z`; prior `8085910174`, sha `0b42904…`, created `2026-11-26T13:01:16Z`. |
+| `gh api "repos/yermukhamed0777/synodos/deployments/8088846628/statuses" --jq '.[0] | {state, environment_url, created_at, description}'` | `state=success`, `environment_url=https://yermukhamed0777.github.io/synodos/`, `created_at=2026-11-26T15:05:31Z`, empty description. |
+| `Invoke-WebRequest -UseBasicParsing https://yermukhamed0777.github.io/synodos/planner/` | `status=200`; `RawContentLength=18,887`; title contains `Plan a trip` and `Synodos`; page contains `Build my plan`. |
+| `Invoke-WebRequest -UseBasicParsing https://yermukhamed0777.github.io/synodos/` | `status=200`; `RawContentLength=42,443`. |
+| `git diff --check` (after edits) | exit 0; no whitespace errors (only LF→CRLF normalisation warnings). |
+| `git status --short` (after edits) | ` M docs/CASE_STUDY.md`, ` M plan/README.md`, ` M plan/backlog.md`, ` M plan/progress.md`, ` M plan/roadmap.md`, ` M plan/strategy.md`. |
+| `git add docs/CASE_STUDY.md plan/README.md plan/backlog.md plan/progress.md plan/roadmap.md plan/strategy.md; git commit -m "Document verified freeze publication baseline (F1-6)"` | Local documentation-only commit created; no push. |
+
+### Open items
+
+Human only and pending: the seven-day student pilot, signed desktop installers, Vercel domain/redirect/dashboard confirmation, and any further owner decisions. No usage, conversion, revenue or pricing result was measured. The six documentation files are committed locally in a documentation-only commit; no push or publication was made.
