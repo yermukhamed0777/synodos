@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { buildItinerary, CITIES, maxDaysFor } from '../../lib/itineraries';
+import { buildItinerary, CITIES, maxDaysFor, SLOTS } from '../../lib/itineraries';
 import { parseSavedPlan, SAVED_PLAN_KEY, serializeSavedPlan } from '../../lib/saved-plan';
 
 const city = CITIES[0];
@@ -17,6 +17,28 @@ test('a saved plan round-trips with its city reconstructed from curated data', (
   assert.equal(restored.travellers, 2);
   assert.deepEqual(restored.days, plan.days);
   assert.match(SAVED_PLAN_KEY, /_v1$/);
+});
+
+test('pre-ID v1 plans recover canonical stops and preserve the itinerary order', () => {
+  const lisbon = CITIES.find((entry) => entry.id === 'lisbon')!;
+  const days = buildItinerary(lisbon, 2, ['food', 'culture'], '2026-11-27');
+  const legacy = JSON.parse(serializeSavedPlan({ city: lisbon, days, travellers: 2 }));
+  for (const day of legacy.days) {
+    for (const slot of SLOTS) {
+      delete day[slot].id;
+      day[slot].detail = 'Old saved copy';
+    }
+  }
+  assert.ok(legacy.days.some((day: Record<string, { title: string }>) =>
+    SLOTS.some((slot) => /[éç]/.test(day[slot].title))
+  ));
+  const restored = parseSavedPlan(JSON.stringify(legacy));
+  assert.ok(restored);
+  assert.deepEqual(restored.days, days);
+  assert.equal(restored.days[0].afternoon, days[0].afternoon);
+
+  legacy.days[0].afternoon.title = 'Unrecognised legacy stop';
+  assert.equal(parseSavedPlan(JSON.stringify(legacy)), null);
 });
 
 test('corrupt, wrong-version and unknown-city payloads are rejected', () => {

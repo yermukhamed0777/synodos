@@ -1,4 +1,5 @@
-import { CITIES, maxDaysFor, SLOTS, type City, type PlannedDay } from './itineraries';
+import { CITIES, maxDaysFor, type City, type PlannedDay, type Slot } from './itineraries';
+import { getVenueMeta } from './venue-meta';
 
 export const SAVED_PLAN_KEY = 'synodos_saved_plan_v1';
 
@@ -22,7 +23,7 @@ export function serializeSavedPlan(plan: SavedPlan): string {
   return JSON.stringify(wire);
 }
 
-/** Reject anything that is not a v1 payload made only of known cities and stops. */
+/** Restore the saved order with current catalog objects, including pre-ID v1 saves. */
 export function parseSavedPlan(raw: string | null): SavedPlan | null {
   if (!raw) return null;
   try {
@@ -38,18 +39,25 @@ export function parseSavedPlan(raw: string | null): SavedPlan | null {
       value.travellers > 4
     ) return null;
 
-    value.days.forEach((day, i) => {
+    const days = value.days.map((day, i): PlannedDay => {
       if (!day || typeof day !== 'object') throw new Error('bad day');
       const record = day as unknown as Record<string, unknown>;
       if (record.day !== i + 1) throw new Error('bad day number');
-      SLOTS.forEach((slot) => {
-        const item = record[slot] as { title?: unknown } | undefined;
+      const resolve = (slot: Slot) => {
+        const item = record[slot] as { id?: unknown; title?: unknown } | undefined;
         if (!item || typeof item.title !== 'string') throw new Error('bad item');
-        if (!city.items.some((known) => known.title === item.title)) throw new Error('unknown stop');
-      });
+        const known = city.items.find((entry) =>
+          entry.slot === slot &&
+          (item.id === undefined || entry.id === item.id) &&
+          (entry.title === item.title || getVenueMeta(entry.id).legacyTitle === item.title)
+        );
+        if (!known) throw new Error('unknown stop');
+        return known;
+      };
+      return { day: i + 1, morning: resolve('morning'), afternoon: resolve('afternoon'), evening: resolve('evening') };
     });
 
-    return { city, days: value.days, travellers: value.travellers };
+    return { city, days, travellers: value.travellers };
   } catch {
     return null;
   }

@@ -31,8 +31,8 @@ test('time helpers handle past-midnight closing times', () => {
 });
 
 test('travel estimate is deterministic and bounded below', () => {
-  const a = VENUE_META['Meiji Jingu forest walk'];
-  const b = VENUE_META['TeamLab Planets'];
+  const a = VENUE_META['meiji-jingu-forest-walk'];
+  const b = VENUE_META['teamlab-planets'];
   assert.equal(travelMinutes(a, b), travelMinutes(a, b));
   assert.ok(travelMinutes(a, b) >= 8);
   assert.ok(travelMinutes(a, a) >= 8);
@@ -53,6 +53,16 @@ test('a venue closed on that date is a hard conflict, not a soft warning', () =>
   assert.equal(check.feasible, false);
   assert.ok(check.hard.some((w) => w.includes('closed on Monday')));
   assert.ok(check.hard.every((h) => check.warnings.includes(h)));
+});
+
+test('the Belém catalog stop blocks Monday even after its display title changes', () => {
+  const day = dayWith('lisbon', 'afternoon', 'Belém and the river');
+  const renamed = { ...day, afternoon: { ...day.afternoon, title: 'Waterfront afternoon' } };
+  for (const plan of [day, renamed]) {
+    const check = validateDay(plan, '2026-11-30');
+    assert.equal(check.feasible, false);
+    assert.ok(check.hard.includes(`Afternoon: ${plan.afternoon.title} is closed on Monday — this day needs a different stop.`));
+  }
 });
 
 test('a stop that cannot finish before closing is a hard conflict with an accurate message', () => {

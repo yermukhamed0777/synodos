@@ -28,6 +28,9 @@ https://yermukhamed0777.github.io/synodos/.
   inventing data.
 - **Feasibility check**: curated closure days and closing times are hard conflicts; long transfers
   are advisory. Days are validated against their own date, not one shared date.
+- **Stop evidence**: each stop shows the source, date checked, confidence and specific claim
+  supported by the source, or shows that the evidence is unknown. The itinerary's timing and cost
+  estimates still need confirmation before travel.
 - **One-day rebuild**: swaps a stop rather than repeating it, so no day is lost. If no open
   alternative exists for that date, the planner says so instead of inventing an attraction.
 - **Save / download / copy**: a plan is restored from this browser's local storage on reload.

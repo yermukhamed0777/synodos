@@ -1,5 +1,5 @@
 import type { PlannedDay } from './itineraries';
-import { DEFAULT_META, VENUE_META, type VenueMeta } from './venue-meta';
+import { getVenueMeta, type VenueMeta } from './venue-meta';
 
 export type Leg = {
   slot: 'morning' | 'afternoon' | 'evening';
@@ -64,10 +64,6 @@ function closeMinutes(meta: VenueMeta) {
   return close <= open ? close + 1440 : close;
 }
 
-function metaFor(item: PlannedDay['morning']): VenueMeta {
-  return VENUE_META[item.title] ?? DEFAULT_META;
-}
-
 function haversineKm(a: VenueMeta, b: VenueMeta) {
   if (!a.lat || !b.lat) return 2;
   const R = 6371;
@@ -97,7 +93,7 @@ export function validateDay(day: PlannedDay, date: string): DayCheck {
 
   (['morning', 'afternoon', 'evening'] as const).forEach((slot) => {
     const item = day[slot];
-    const meta = metaFor(item);
+    const meta = getVenueMeta(item.id);
     const open = toMinutes(meta.open);
     const close = closeMinutes(meta);
     const lastEntry = meta.lastEntry ? toMinutes(meta.lastEntry) : close - meta.duration;
