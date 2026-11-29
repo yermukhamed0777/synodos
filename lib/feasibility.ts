@@ -65,7 +65,7 @@ function closeMinutes(meta: VenueMeta) {
 }
 
 function metaFor(item: PlannedDay['morning']): VenueMeta {
-  return VENUE_META[item.title] ?? DEFAULT_META;
+  return VENUE_META[item.id] ?? DEFAULT_META;
 }
 
 function haversineKm(a: VenueMeta, b: VenueMeta) {

@@ -31,8 +31,8 @@ test('time helpers handle past-midnight closing times', () => {
 });
 
 test('travel estimate is deterministic and bounded below', () => {
-  const a = VENUE_META['Meiji Jingu forest walk'];
-  const b = VENUE_META['TeamLab Planets'];
+  const a = VENUE_META['tokyo-meiji-jingu'];
+  const b = VENUE_META['tokyo-teamlab-planets'];
   assert.equal(travelMinutes(a, b), travelMinutes(a, b));
   assert.ok(travelMinutes(a, b) >= 8);
   assert.ok(travelMinutes(a, a) >= 8);

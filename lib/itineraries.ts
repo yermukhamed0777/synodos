@@ -5,6 +5,9 @@ export type Slot = 'morning' | 'afternoon' | 'evening';
 export type Interest = 'food' | 'culture' | 'nature' | 'nightlife' | 'shopping' | 'relax';
 
 export type Item = {
+  /** Stable, explicit id. Key for venue metadata and the verification ledger.
+   *  Survives a display-title rename so the metadata/ledger link is preserved. */
+  id: string;
   title: string;
   detail: string;
   slot: Slot;
@@ -47,15 +50,15 @@ export const CITIES: City[] = [
     dailyBudget: 145,
     verifiedAt: '2026-11-24',
     items: [
-      { title: 'Tsukiji outer market breakfast', detail: 'Tamago skewers, uni and a standing counter coffee before the crowds.', slot: 'morning', tags: ['food', 'culture'], price: 18 },
-      { title: 'Meiji Jingu forest walk', detail: 'Cedar avenue into the shrine, then a quiet loop through Yoyogi Park.', slot: 'morning', tags: ['nature', 'culture', 'relax'], price: 0 },
-      { title: 'Kappabashi kitchen street', detail: 'Knives, ceramics and the sample-food shops of Asakusa.', slot: 'morning', tags: ['shopping', 'culture'], price: 5 },
-      { title: 'TeamLab Planets', detail: 'Barefoot digital rooms; book the first slot to avoid queues.', slot: 'afternoon', tags: ['culture'], price: 26 },
-      { title: 'Yanaka backstreets', detail: 'Low-rise Tokyo, tiny galleries and a cemetery lined with cherry trees.', slot: 'afternoon', tags: ['culture', 'relax'], price: 0 },
-      { title: 'Shibuya to Daikanyama walk', detail: 'Crossing, then side streets downhill into bookshops and coffee.', slot: 'afternoon', tags: ['shopping', 'food'], price: 8 },
-      { title: 'Yakitori alley, Shinjuku', detail: 'Six-seat counters under the tracks; order by skewer.', slot: 'evening', tags: ['food', 'nightlife'], price: 32 },
-      { title: 'Golden Gai bar hop', detail: 'Two or three tiny bars, one drink each, talk to the owner.', slot: 'evening', tags: ['nightlife', 'food'], price: 28 },
-      { title: 'Onsen and early night', detail: 'A neighbourhood sento, then convenience-store desserts in the room.', slot: 'evening', tags: ['relax', 'culture'], price: 12 },
+      { id: 'tokyo-tsukiji-market', title: 'Tsukiji outer market breakfast', detail: 'Tamago skewers, uni and a standing counter coffee before the crowds.', slot: 'morning', tags: ['food', 'culture'], price: 18 },
+      { id: 'tokyo-meiji-jingu', title: 'Meiji Jingu forest walk', detail: 'Cedar avenue into the shrine, then a quiet loop through Yoyogi Park.', slot: 'morning', tags: ['nature', 'culture', 'relax'], price: 0 },
+      { id: 'tokyo-kappabashi', title: 'Kappabashi kitchen street', detail: 'Knives, ceramics and the sample-food shops of Asakusa.', slot: 'morning', tags: ['shopping', 'culture'], price: 5 },
+      { id: 'tokyo-teamlab-planets', title: 'TeamLab Planets', detail: 'Barefoot digital rooms; book the first slot to avoid queues.', slot: 'afternoon', tags: ['culture'], price: 26 },
+      { id: 'tokyo-yanaka', title: 'Yanaka backstreets', detail: 'Low-rise Tokyo, tiny galleries and a cemetery lined with cherry trees.', slot: 'afternoon', tags: ['culture', 'relax'], price: 0 },
+      { id: 'tokyo-shibuya-daikanyama', title: 'Shibuya to Daikanyama walk', detail: 'Crossing, then side streets downhill into bookshops and coffee.', slot: 'afternoon', tags: ['shopping', 'food'], price: 8 },
+      { id: 'tokyo-yakitori-shinjuku', title: 'Yakitori alley, Shinjuku', detail: 'Six-seat counters under the tracks; order by skewer.', slot: 'evening', tags: ['food', 'nightlife'], price: 32 },
+      { id: 'tokyo-golden-gai', title: 'Golden Gai bar hop', detail: 'Two or three tiny bars, one drink each, talk to the owner.', slot: 'evening', tags: ['nightlife', 'food'], price: 28 },
+      { id: 'tokyo-onsen', title: 'Onsen and early night', detail: 'A neighbourhood sento, then convenience-store desserts in the room.', slot: 'evening', tags: ['relax', 'culture'], price: 12 },
     ],
   },
   {
@@ -66,15 +69,15 @@ export const CITIES: City[] = [
     dailyBudget: 105,
     verifiedAt: '2026-11-24',
     items: [
-      { title: 'Miradouro da Graça sunrise', detail: 'The city before the tour groups, with a coffee from the kiosk.', slot: 'morning', tags: ['relax', 'culture'], price: 3 },
-      { title: 'Alfama market breakfast', detail: 'Pastéis de nata and a galão in a tiled corner café.', slot: 'morning', tags: ['food', 'culture'], price: 7 },
-      { title: 'LX Factory browse', detail: 'Bookshops, print studios and rooftop views under the bridge.', slot: 'morning', tags: ['shopping', 'culture'], price: 0 },
-      { title: 'Belém and the river', detail: 'Jerónimos cloisters, then walk the waterfront to the tower.', slot: 'afternoon', tags: ['culture', 'nature'], price: 12 },
-      { title: 'Sintra day trip', detail: 'Train out, Quinta da Regaleira wells, back before dinner.', slot: 'afternoon', tags: ['nature', 'culture'], price: 28 },
-      { title: 'Time Out Market tasting', detail: 'One small plate from three different counters.', slot: 'afternoon', tags: ['food'], price: 22 },
-      { title: 'Fado in Mouraria', detail: 'A small room, two singers, no amplification.', slot: 'evening', tags: ['culture', 'nightlife'], price: 25 },
-      { title: 'Bairro Alto rooftop', detail: 'Sunset over the Tagus, then bar-hop downhill.', slot: 'evening', tags: ['nightlife', 'relax'], price: 18 },
-      { title: 'Cais do Sodré seafood', detail: 'Grilled sardines and vinho verde at a standing counter.', slot: 'evening', tags: ['food'], price: 24 },
+      { id: 'lisbon-miradouro-graca', title: 'Miradouro da Graça sunrise', detail: 'The city before the tour groups, with a coffee from the kiosk.', slot: 'morning', tags: ['relax', 'culture'], price: 3 },
+      { id: 'lisbon-alfama-market', title: 'Alfama market breakfast', detail: 'Pastéis de nata and a galão in a tiled corner café.', slot: 'morning', tags: ['food', 'culture'], price: 7 },
+      { id: 'lisbon-lx-factory', title: 'LX Factory browse', detail: 'Bookshops, print studios and rooftop views under the bridge.', slot: 'morning', tags: ['shopping', 'culture'], price: 0 },
+      { id: 'lisbon-belem-river', title: 'Belém and the river', detail: 'Jerónimos cloisters, then walk the waterfront to the tower.', slot: 'afternoon', tags: ['culture', 'nature'], price: 12 },
+      { id: 'lisbon-sintra', title: 'Sintra day trip', detail: 'Train out, Quinta da Regaleira wells, back before dinner.', slot: 'afternoon', tags: ['nature', 'culture'], price: 28 },
+      { id: 'lisbon-time-out-market', title: 'Time Out Market tasting', detail: 'One small plate from three different counters.', slot: 'afternoon', tags: ['food'], price: 22 },
+      { id: 'lisbon-fado-mouraria', title: 'Fado in Mouraria', detail: 'A small room, two singers, no amplification.', slot: 'evening', tags: ['culture', 'nightlife'], price: 25 },
+      { id: 'lisbon-bairro-alto', title: 'Bairro Alto rooftop', detail: 'Sunset over the Tagus, then bar-hop downhill.', slot: 'evening', tags: ['nightlife', 'relax'], price: 18 },
+      { id: 'lisbon-cais-sodre', title: 'Cais do Sodré seafood', detail: 'Grilled sardines and vinho verde at a standing counter.', slot: 'evening', tags: ['food'], price: 24 },
     ],
   },
   {
@@ -85,15 +88,15 @@ export const CITIES: City[] = [
     dailyBudget: 78,
     verifiedAt: '2026-11-24',
     items: [
-      { title: 'Tegallalang terrace walk', detail: 'Start at 7am, walk the ridge path before the heat and buses.', slot: 'morning', tags: ['nature', 'relax'], price: 6 },
-      { title: 'Ubud morning market', detail: 'Fruit, incense and offerings; breakfast at a warung nearby.', slot: 'morning', tags: ['food', 'culture'], price: 5 },
-      { title: 'Sunrise surf lesson', detail: 'Soft-top and a local instructor at Batu Bolong.', slot: 'morning', tags: ['nature', 'relax'], price: 22 },
-      { title: 'Temple and water blessing', detail: 'Tirta Empul with a guide who explains the ritual properly.', slot: 'afternoon', tags: ['culture', 'relax'], price: 15 },
-      { title: 'Scooter to a hidden beach', detail: 'South coast limestone coves; go early and carry water.', slot: 'afternoon', tags: ['nature'], price: 10 },
-      { title: 'Canggu café afternoon', detail: 'Work, read, swim; the point is to do very little.', slot: 'afternoon', tags: ['relax', 'food'], price: 12 },
-      { title: 'Jimbaran seafood grill', detail: 'Tables on the sand, snapper and sambal, bare feet.', slot: 'evening', tags: ['food'], price: 26 },
-      { title: 'Kecak dance at Uluwatu', detail: 'Cliff temple at sunset, then dinner on the way back.', slot: 'evening', tags: ['culture'], price: 18 },
-      { title: 'Beach club sunset', detail: 'One drink, a lounger and the indian ocean going dark.', slot: 'evening', tags: ['nightlife', 'relax'], price: 20 },
+      { id: 'bali-tegallalang', title: 'Tegallalang terrace walk', detail: 'Start at 7am, walk the ridge path before the heat and buses.', slot: 'morning', tags: ['nature', 'relax'], price: 6 },
+      { id: 'bali-ubud-market', title: 'Ubud morning market', detail: 'Fruit, incense and offerings; breakfast at a warung nearby.', slot: 'morning', tags: ['food', 'culture'], price: 5 },
+      { id: 'bali-sunrise-surf', title: 'Sunrise surf lesson', detail: 'Soft-top and a local instructor at Batu Bolong.', slot: 'morning', tags: ['nature', 'relax'], price: 22 },
+      { id: 'bali-temple-blessing', title: 'Temple and water blessing', detail: 'Tirta Empul with a guide who explains the ritual properly.', slot: 'afternoon', tags: ['culture', 'relax'], price: 15 },
+      { id: 'bali-hidden-beach', title: 'Scooter to a hidden beach', detail: 'South coast limestone coves; go early and carry water.', slot: 'afternoon', tags: ['nature'], price: 10 },
+      { id: 'bali-canggu-cafe', title: 'Canggu café afternoon', detail: 'Work, read, swim; the point is to do very little.', slot: 'afternoon', tags: ['relax', 'food'], price: 12 },
+      { id: 'bali-jimbaran', title: 'Jimbaran seafood grill', detail: 'Tables on the sand, snapper and sambal, bare feet.', slot: 'evening', tags: ['food'], price: 26 },
+      { id: 'bali-kecak-uluwatu', title: 'Kecak dance at Uluwatu', detail: 'Cliff temple at sunset, then dinner on the way back.', slot: 'evening', tags: ['culture'], price: 18 },
+      { id: 'bali-beach-club', title: 'Beach club sunset', detail: 'One drink, a lounger and the indian ocean going dark.', slot: 'evening', tags: ['nightlife', 'relax'], price: 20 },
     ],
   },
   {
@@ -104,15 +107,15 @@ export const CITIES: City[] = [
     dailyBudget: 165,
     verifiedAt: '2026-11-24',
     items: [
-      { title: 'Boulangerie breakfast', detail: 'Croissant, pain au chocolat, a bench in a small square.', slot: 'morning', tags: ['food', 'relax'], price: 8 },
-      { title: 'Marché d’Aligre', detail: 'Cheese, olives and a coffee among the market stalls.', slot: 'morning', tags: ['food', 'culture'], price: 10 },
-      { title: 'Montmartre before crowds', detail: 'Up the side streets, down through the vineyard.', slot: 'morning', tags: ['culture', 'relax'], price: 0 },
-      { title: 'One museum, properly', detail: 'Pick Orsay or l’Orangerie; two hours, one wing, no rush.', slot: 'afternoon', tags: ['culture'], price: 16 },
-      { title: 'Seine walk to Île Saint-Louis', detail: 'Booksellers, bridges, an ice cream on the way.', slot: 'afternoon', tags: ['relax', 'culture'], price: 5 },
-      { title: 'Le Marais browsing', detail: 'Vintage, concept stores and a falafel stop.', slot: 'afternoon', tags: ['shopping', 'food'], price: 14 },
-      { title: 'Natural wine bar', detail: 'A small list, a plate of comté, no reservation needed early.', slot: 'evening', tags: ['food', 'nightlife'], price: 30 },
-      { title: 'Canal Saint-Martin picnic', detail: 'Bread, cheese and a bottle from the corner shop.', slot: 'evening', tags: ['relax', 'food'], price: 18 },
-      { title: 'Jazz cellar in Saint-Germain', detail: 'Tight room, late set, one drink minimum.', slot: 'evening', tags: ['nightlife', 'culture'], price: 24 },
+      { id: 'paris-boulangerie', title: 'Boulangerie breakfast', detail: 'Croissant, pain au chocolat, a bench in a small square.', slot: 'morning', tags: ['food', 'relax'], price: 8 },
+      { id: 'paris-marche-aligre', title: 'Marché d’Aligre', detail: 'Cheese, olives and a coffee among the market stalls.', slot: 'morning', tags: ['food', 'culture'], price: 10 },
+      { id: 'paris-montmartre', title: 'Montmartre before crowds', detail: 'Up the side streets, down through the vineyard.', slot: 'morning', tags: ['culture', 'relax'], price: 0 },
+      { id: 'paris-museum', title: 'One museum, properly', detail: 'Pick Orsay or l’Orangerie; two hours, one wing, no rush.', slot: 'afternoon', tags: ['culture'], price: 16 },
+      { id: 'paris-seine-ile', title: 'Seine walk to Île Saint-Louis', detail: 'Booksellers, bridges, an ice cream on the way.', slot: 'afternoon', tags: ['relax', 'culture'], price: 5 },
+      { id: 'paris-marais', title: 'Le Marais browsing', detail: 'Vintage, concept stores and a falafel stop.', slot: 'afternoon', tags: ['shopping', 'food'], price: 14 },
+      { id: 'paris-natural-wine', title: 'Natural wine bar', detail: 'A small list, a plate of comté, no reservation needed early.', slot: 'evening', tags: ['food', 'nightlife'], price: 30 },
+      { id: 'paris-canal-saint-martin', title: 'Canal Saint-Martin picnic', detail: 'Bread, cheese and a bottle from the corner shop.', slot: 'evening', tags: ['relax', 'food'], price: 18 },
+      { id: 'paris-jazz-saint-germain', title: 'Jazz cellar in Saint-Germain', detail: 'Tight room, late set, one drink minimum.', slot: 'evening', tags: ['nightlife', 'culture'], price: 24 },
     ],
   },
 ];
@@ -129,7 +132,7 @@ export const SLOTS: Slot[] = ['morning', 'afternoon', 'evening'];
 function closedOn(item: Item, date: string | undefined): boolean {
   if (!date) return false;
   const weekday = new Date(`${date}T12:00:00Z`).getUTCDay();
-  return (VENUE_META[item.title] ?? DEFAULT_META).closedDays.includes(weekday);
+  return (VENUE_META[item.id] ?? DEFAULT_META).closedDays.includes(weekday);
 }
 
 function dayDate(startDate: string | undefined, index: number): string | undefined {
@@ -148,7 +151,7 @@ function minutes(value: string) {
 
 /** Can this stop fit its slot at all, using curated hours and visit length? */
 function fitsSlot(item: Item, slot: Slot): boolean {
-  const meta = VENUE_META[item.title] ?? DEFAULT_META;
+  const meta = VENUE_META[item.id] ?? DEFAULT_META;
   const open = minutes(meta.open);
   const rawClose = minutes(meta.close);
   const close = rawClose <= open ? rawClose + 1440 : rawClose;
@@ -205,7 +208,7 @@ export function buildItineraryWithStatus(
 
     dateOrder.forEach(({ d }) => {
       const date = dates[d];
-      const available = items.filter((i) => !used.has(i.title));
+      const available = items.filter((i) => !used.has(i.id));
       const open = available.filter((i) => !closedOn(i, date) && fitsSlot(i, slot));
       if (!open.length) {
         limited = true;
@@ -214,7 +217,7 @@ export function buildItineraryWithStatus(
       const chosen = [...open].sort(
         (a, b) => openDayCount(a) - openDayCount(b) || score(b) - score(a) || a.price - b.price
       )[0];
-      used.add(chosen.title);
+      used.add(chosen.id);
       picksByDay[d][slot] = chosen;
     });
   });
@@ -270,7 +273,7 @@ export function rebuildDayWithStatus(
   SLOTS.forEach((slot) => {
     const current = days[index][slot];
     const open = city.items
-      .filter((i) => i.slot === slot && i.title !== current.title)
+      .filter((i) => i.slot === slot && i.id !== current.id)
       .filter((i) => !closedOn(i, date) && fitsSlot(i, slot));
     if (!open.length) {
       limited = true;
@@ -284,13 +287,13 @@ export function rebuildDayWithStatus(
     // of the trip is rebalanced rather than discarded. A swap that would put
     // the current stop on a closed day is rejected.
     let placed = !days.some(
-      (d, di) => di !== index && SLOTS.some((s) => d[s].title === pick.title)
+      (d, di) => di !== index && SLOTS.some((s) => d[s].id === pick.id)
     );
     for (let di = 0; di < days.length && !placed; di += 1) {
       if (di === index) continue;
       for (const s of SLOTS) {
         if (
-          days[di][s].title === pick.title &&
+          days[di][s].id === pick.id &&
           !closedOn(current, dayDate(startDate, di)) &&
           fitsSlot(current, s)
         ) {

@@ -7,6 +7,12 @@ import { emit } from '@/lib/events';
 import { validatePlannerInput } from '@/lib/planner-input';
 import { parseSavedPlan, SAVED_PLAN_KEY, serializeSavedPlan } from '@/lib/saved-plan';
 import {
+  confidenceLabel,
+  factUnknown,
+  provenanceFor,
+  type Provenance,
+} from '@/lib/ledger';
+import {
   budgetBreakdown,
   buildItineraryWithStatus,
   CITIES,
@@ -19,6 +25,7 @@ import {
   rebuildDayWithStatus,
   type City,
   type Interest,
+  type Item,
   type PlannedDay,
 } from '@/lib/itineraries';
 
@@ -305,7 +312,7 @@ export function Planner() {
                 <p className="muted" style={{ fontSize: 13, margin: 0 }}>
                   {result.travellers} traveller{result.travellers > 1 ? 's' : ''} · {result.city.country}
                 </p>
-                <span className="verified">Checked {result.city.verifiedAt} · curated dataset</span>
+                <span className="verified">Curated dataset reviewed {result.city.verifiedAt} · confidence shown per stop below</span>
               </div>
               {budget && (
                 <div className="budget">
@@ -382,6 +389,7 @@ export function Planner() {
                             <a className="plan-map" href={mapLink(result.city, item)} target="_blank" rel="noreferrer">Map ↗</a>
                             <em>~${item.price} USD</em>
                           </div>
+                          <ProvenanceLine item={item} />
                         </div>
                       </div>
                     );
@@ -420,6 +428,34 @@ export function Planner() {
           </>
         )}
       </div>
+    </div>
+  );
+}
+
+/**
+ * Per-stop verification ledger line (M1-1). Renders the stop's source, the date
+ * it was checked and its confidence, keyed by the stop's stable id. A stop with
+ * no source is an explicit "Unknown" state; the generic fallback and the
+ * city-level dataset date are never shown as per-stop verification, and price
+ * (a USD-equivalent estimate) is flagged as unverified.
+ */
+function ProvenanceLine({ item }: { item: Item }) {
+  const p = provenanceFor(item);
+  const ref = p.corroboration?.url ? p.corroboration : p.source;
+  return (
+    <div className="provenance" title={p.note} aria-label={`Verification for ${item.title}`}>
+      <span className={`confidence confidence--${p.confidence}`}>{confidenceLabel(p.confidence)} confidence</span>
+      {ref.url ? (
+        <a className="provenance-source" href={ref.url} target="_blank" rel="noreferrer">{ref.name} ↗</a>
+      ) : (
+        <span className="provenance-source">{p.source.name}</span>
+      )}
+      {p.checkedAt ? (
+        <span className="provenance-checked">Checked {p.checkedAt}</span>
+      ) : (
+        <span className="provenance-checked">Not independently checked</span>
+      )}
+      {factUnknown(p, 'price') && <span className="provenance-unknown">price: estimate</span>}
     </div>
   );
 }
