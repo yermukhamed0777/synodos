@@ -99,6 +99,16 @@ test('built site, planner and privacy page work in a real browser', async (t) =>
   assert.ok(await page.getByText('Your saved plan could not be restored', { exact: false }).isVisible());
   assert.equal(await page.locator('.plan-day').count(), 0);
 
+  await page.getByRole('radio', { name: /Lisbon/ }).click();
+  await page.locator('input[type="date"]').fill('2026-11-27');
+  await page.getByRole('button', { name: /Build my plan/ }).click();
+  const lxFactory = page.locator('.plan-slot').filter({ hasText: 'LX Factory browse' }).locator('.stop-evidence');
+  assert.equal(await lxFactory.getByRole('link', { name: 'Visit Lisboa' }).getAttribute('href'),
+    'https://www.visitlisboa.com/en/places/lx-fabricas');
+  assert.match(await lxFactory.innerText(), /hours remain unconfirmed/);
+  const alfama = page.locator('.plan-slot').filter({ hasText: 'Alfama market breakfast' }).locator('.stop-evidence');
+  assert.match(await alfama.innerText(), /Stop evidence unknown/);
+
   await page.goto(`${origin}/synodos/privacy/`, { waitUntil: 'networkidle' });
   assert.match(await page.title(), /Privacy/);
   assert.ok(await page.getByText('What we do not do').isVisible());

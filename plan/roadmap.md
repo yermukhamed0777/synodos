@@ -44,8 +44,8 @@ These are the steps the assistant takes next, in order. Priority chosen by the u
 
 **M1 — A verifiable place graph and honest solver.** (`M1-1`, `M1-2`, `M1-3`)
 
-The M1-1 review branch implements the ledger for all 36 stops. Source coverage remains open
-for 14 stops. See `progress.md` for the city-by-city list.
+The M1-1 ledger covers all 36 stops, and the evidence follow-up adds scoped sources for eight
+more. Six stops still show unknown evidence. See `progress.md` for the city-by-city list.
 - **Intelligence:** add per-stop `source` + `checkedAt` + confidence to the `Item` type (`lib/itineraries.ts:1-29`) and render badges at `Planner.tsx:254`; give every day its own date and timezone; enforce closures as hard constraints; make the budget input a real constraint and reconcile local-price display with FX.
 - **Human:** actually verify the curated hours/prices with primary sources; decide the review cadence; approve the currency policy.
 - **Exit criteria:** 100% of items in `lib/venue-meta.ts` carry a source and checked-at date; automated coverage test passes; zero known closure/hours warnings on a default 3-day plan for all four cities; no mislabelled currency in rendered output.

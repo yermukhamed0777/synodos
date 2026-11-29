@@ -212,6 +212,54 @@ const SOURCES: Partial<Record<VenueId, SourceEvidence>> = {
     checkedAt: '2026-11-29', confidence: 'medium',
     supports: 'Publishes a walk along Canal Saint-Martin. Check local conditions before planning a picnic.',
   },
+  'lx-factory-browse': {
+    status: 'sourced',
+    source: { name: 'Visit Lisboa', url: 'https://www.visitlisboa.com/en/places/lx-fabricas' },
+    checkedAt: '2026-11-29', confidence: 'medium',
+    supports: 'Identifies the event spaces within LX Factory. Shop and studio hours remain unconfirmed.',
+  },
+  'fado-in-mouraria': {
+    status: 'sourced',
+    source: { name: 'Visit Lisboa', url: 'https://www.visitlisboa.com/en/about-turismo-lisboa/associates/maria-da-mouraria' },
+    checkedAt: '2026-11-29', confidence: 'medium',
+    supports: 'Lists live fado at Maria da Mouraria as a local option. The plan leaves the room and performers open.',
+  },
+  'bairro-alto-rooftop': {
+    status: 'sourced',
+    source: { name: 'Bairro Alto Hotel dining directory', url: 'https://www.lhw.com/hotel/Bairro-Alto-Hotel-Lisbon-Portugal/services-amenities/dining' },
+    checkedAt: '2026-11-29', confidence: 'medium',
+    supports: 'Lists the hotel rooftop as an option with views over the Tagus. Sunset access and service hours remain unconfirmed.',
+  },
+  'ubud-morning-market': {
+    status: 'sourced',
+    source: { name: 'The Bali Tourism Board', url: 'https://balitourismboard.or.id/destinasi-wisata/ubud-art-market-oleh-oleh/' },
+    checkedAt: '2026-11-29', confidence: 'medium',
+    supports: 'Identifies Ubud Art Market in central Ubud. Early stall hours and breakfast vendors remain unconfirmed.',
+  },
+  'sunrise-surf-lesson': {
+    status: 'sourced',
+    source: { name: 'Indonesia Travel', url: 'https://www.indonesia.travel/id/en/destination/bali-nusa-tenggara/bali/surfing-old-mans' },
+    checkedAt: '2026-11-29', confidence: 'medium',
+    supports: 'Lists Batu Bolong as a beginner surf spot. Instructor availability and conditions for your date remain unconfirmed.',
+  },
+  'canggu-cafe-afternoon': {
+    status: 'sourced',
+    source: { name: 'BWork Canggu', url: 'https://bwork.id/membership/canggu/' },
+    checkedAt: '2026-11-29', confidence: 'medium',
+    supports: 'The operator lists a café and coworking space in Canggu. This is one option for the stop. Swimming access remains unconfirmed.',
+  },
+  'one-museum-properly': {
+    status: 'sourced',
+    source: { name: 'Musée d’Orsay', url: 'https://www.musee-orsay.fr/en/visit' },
+    checkedAt: '2026-11-29', confidence: 'high',
+    supports: 'Publishes visitor information for the Orsay option. Consult the Orangerie separately if you choose it.',
+  },
+  'jazz-cellar-in-saint-germain': {
+    status: 'sourced',
+    source: { name: 'Café Laurent', url: 'https://www.hoteldaubusson.com/fr/cafe-laurent' },
+    checkedAt: '2026-11-29', confidence: 'medium',
+    supports: 'Lists live jazz at a Saint-Germain bar as one option. The plan leaves the room, showtime and minimum spend open.',
+  },
 };
 
 export function getStopEvidence(id: VenueId): StopEvidence {

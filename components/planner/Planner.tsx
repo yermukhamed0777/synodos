@@ -351,7 +351,7 @@ export function Planner() {
             )}
 
             <div className="plan-days">
-              <p className="muted">Stop evidence covers the claim shown. Confirm hours, availability and prices before you travel.</p>
+              <p className="muted">Each source covers the claim shown. Any other details, including hours, availability and prices, need confirmation.</p>
               {result.days.map((day) => {
                 const dc = check?.days.find((c) => c.day === day.day);
                 return (

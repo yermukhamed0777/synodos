@@ -49,9 +49,17 @@ test('corrupt, wrong-version and unknown-city payloads are rejected', () => {
   assert.equal(parseSavedPlan(JSON.stringify({ v: 1, cityId: 'atlantis', days: [], travellers: 2 })), null);
 });
 
+test('v1 stops with stable IDs restore in the saved order after a title change', () => {
+  const saved = JSON.parse(serializeSavedPlan(plan)) as { days: { morning: { title: string } }[] };
+  saved.days[0].morning.title = 'A previously published display title';
+  const restored = parseSavedPlan(JSON.stringify(saved));
+  assert.ok(restored);
+  assert.deepEqual(restored.days, plan.days);
+});
+
 test('a payload with an unknown stop or bad traveller count is rejected', () => {
-  const badStop = JSON.parse(serializeSavedPlan(plan)) as { days: { morning: { title: string } }[] };
-  badStop.days[0].morning.title = 'Invented Rooftop';
+  const badStop = JSON.parse(serializeSavedPlan(plan)) as { days: { morning: { id: string } }[] };
+  badStop.days[0].morning.id = 'invented-rooftop';
   assert.equal(parseSavedPlan(JSON.stringify(badStop)), null);
 
   const badTravellers = JSON.parse(serializeSavedPlan(plan)) as { travellers: number };

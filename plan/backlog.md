@@ -121,8 +121,8 @@ Gate: `P1-1` and `P1-2` were **re-authorised 2026-11-26** and are now `DONE (202
 ## Midterm
 
 - [ ] **`M1-1` — Per-stop verification ledger.** `OPEN`
-  - Implemented on the review branch: stable stop IDs, a stop-level evidence ledger, explicit unknown states and v1 save recovery. The real-catalog test checks ID coverage, and Belém's Monday-closure test exercises title-independent lookup.
-  - Evidence coverage is 22 of 36 stops. See the November 29 entry in `progress.md` for the remaining stops by city.
+  - The planner has stable stop IDs, a stop-level evidence ledger, explicit unknown states and v1 save recovery. The real-catalog test checks ID coverage, and Belém's Monday-closure test exercises title-independent lookup.
+  - Evidence coverage is 30 of 36 stops. See the November 29 evidence follow-up in `progress.md` for the six remaining stops by city.
   - Exit: all items carry `source`, `checkedAt` and confidence. Each source must identify the claim it supports.
 
 - [ ] **`M1-2` — Hard-constraint solver with per-day dates and timezones.** `OPEN`

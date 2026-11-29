@@ -45,11 +45,12 @@ export function parseSavedPlan(raw: string | null): SavedPlan | null {
       if (record.day !== i + 1) throw new Error('bad day number');
       const resolve = (slot: Slot) => {
         const item = record[slot] as { id?: unknown; title?: unknown } | undefined;
-        if (!item || typeof item.title !== 'string') throw new Error('bad item');
+        if (!item) throw new Error('bad item');
         const known = city.items.find((entry) =>
           entry.slot === slot &&
-          (item.id === undefined || entry.id === item.id) &&
-          (entry.title === item.title || getVenueMeta(entry.id).legacyTitle === item.title)
+          (item.id !== undefined
+            ? entry.id === item.id
+            : entry.title === item.title || getVenueMeta(entry.id).legacyTitle === item.title)
         );
         if (!known) throw new Error('unknown stop');
         return known;
