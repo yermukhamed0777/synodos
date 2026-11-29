@@ -1,10 +1,11 @@
-import { DEFAULT_META, VENUE_META } from './venue-meta';
+import { getVenueMeta, type VenueId } from './venue-meta';
 
 export type Slot = 'morning' | 'afternoon' | 'evening';
 
 export type Interest = 'food' | 'culture' | 'nature' | 'nightlife' | 'shopping' | 'relax';
 
 export type Item = {
+  id: VenueId;
   title: string;
   detail: string;
   slot: Slot;
@@ -20,8 +21,6 @@ export type City = {
   tagline: string;
   /** Typical on-ground spend per person per day, in USD-equivalent. */
   dailyBudget: number;
-  /** Date the curated dataset was last checked by a human. */
-  verifiedAt: string;
   items: Item[];
 };
 
@@ -45,17 +44,16 @@ export const CITIES: City[] = [
     country: 'Japan',
     tagline: 'Neon calm, old temples, late-night noodles.',
     dailyBudget: 145,
-    verifiedAt: '2026-11-24',
     items: [
-      { title: 'Tsukiji outer market breakfast', detail: 'Tamago skewers, uni and a standing counter coffee before the crowds.', slot: 'morning', tags: ['food', 'culture'], price: 18 },
-      { title: 'Meiji Jingu forest walk', detail: 'Cedar avenue into the shrine, then a quiet loop through Yoyogi Park.', slot: 'morning', tags: ['nature', 'culture', 'relax'], price: 0 },
-      { title: 'Kappabashi kitchen street', detail: 'Knives, ceramics and the sample-food shops of Asakusa.', slot: 'morning', tags: ['shopping', 'culture'], price: 5 },
-      { title: 'TeamLab Planets', detail: 'Barefoot digital rooms; book the first slot to avoid queues.', slot: 'afternoon', tags: ['culture'], price: 26 },
-      { title: 'Yanaka backstreets', detail: 'Low-rise Tokyo, tiny galleries and a cemetery lined with cherry trees.', slot: 'afternoon', tags: ['culture', 'relax'], price: 0 },
-      { title: 'Shibuya to Daikanyama walk', detail: 'Crossing, then side streets downhill into bookshops and coffee.', slot: 'afternoon', tags: ['shopping', 'food'], price: 8 },
-      { title: 'Yakitori alley, Shinjuku', detail: 'Six-seat counters under the tracks; order by skewer.', slot: 'evening', tags: ['food', 'nightlife'], price: 32 },
-      { title: 'Golden Gai bar hop', detail: 'Two or three tiny bars, one drink each, talk to the owner.', slot: 'evening', tags: ['nightlife', 'food'], price: 28 },
-      { title: 'Onsen and early night', detail: 'A neighbourhood sento, then convenience-store desserts in the room.', slot: 'evening', tags: ['relax', 'culture'], price: 12 },
+      { id: 'tsukiji-outer-market-breakfast', title: 'Tsukiji outer market breakfast', detail: 'Tamago skewers, uni and a standing counter coffee before the crowds.', slot: 'morning', tags: ['food', 'culture'], price: 18 },
+      { id: 'meiji-jingu-forest-walk', title: 'Meiji Jingu forest walk', detail: 'Cedar avenue into the shrine, then a quiet loop through Yoyogi Park.', slot: 'morning', tags: ['nature', 'culture', 'relax'], price: 0 },
+      { id: 'kappabashi-kitchen-street', title: 'Kappabashi kitchen street', detail: 'Knives, ceramics and the sample-food shops of Asakusa.', slot: 'morning', tags: ['shopping', 'culture'], price: 5 },
+      { id: 'teamlab-planets', title: 'TeamLab Planets', detail: 'Barefoot digital rooms; book the first slot to avoid queues.', slot: 'afternoon', tags: ['culture'], price: 26 },
+      { id: 'yanaka-backstreets', title: 'Yanaka backstreets', detail: 'Low-rise Tokyo, tiny galleries and a cemetery lined with cherry trees.', slot: 'afternoon', tags: ['culture', 'relax'], price: 0 },
+      { id: 'shibuya-to-daikanyama-walk', title: 'Shibuya to Daikanyama walk', detail: 'Crossing, then side streets downhill into bookshops and coffee.', slot: 'afternoon', tags: ['shopping', 'food'], price: 8 },
+      { id: 'yakitori-alley-shinjuku', title: 'Yakitori alley, Shinjuku', detail: 'Six-seat counters under the tracks; order by skewer.', slot: 'evening', tags: ['food', 'nightlife'], price: 32 },
+      { id: 'golden-gai-bar-hop', title: 'Golden Gai bar hop', detail: 'Two or three tiny bars, one drink each, talk to the owner.', slot: 'evening', tags: ['nightlife', 'food'], price: 28 },
+      { id: 'onsen-and-early-night', title: 'Onsen and early night', detail: 'A neighbourhood sento, then convenience-store desserts in the room.', slot: 'evening', tags: ['relax', 'culture'], price: 12 },
     ],
   },
   {
@@ -64,17 +62,16 @@ export const CITIES: City[] = [
     country: 'Portugal',
     tagline: 'Tiled hills, Atlantic light, custard tarts.',
     dailyBudget: 105,
-    verifiedAt: '2026-11-24',
     items: [
-      { title: 'Miradouro da Graça sunrise', detail: 'The city before the tour groups, with a coffee from the kiosk.', slot: 'morning', tags: ['relax', 'culture'], price: 3 },
-      { title: 'Alfama market breakfast', detail: 'Pastéis de nata and a galão in a tiled corner café.', slot: 'morning', tags: ['food', 'culture'], price: 7 },
-      { title: 'LX Factory browse', detail: 'Bookshops, print studios and rooftop views under the bridge.', slot: 'morning', tags: ['shopping', 'culture'], price: 0 },
-      { title: 'Belém and the river', detail: 'Jerónimos cloisters, then walk the waterfront to the tower.', slot: 'afternoon', tags: ['culture', 'nature'], price: 12 },
-      { title: 'Sintra day trip', detail: 'Train out, Quinta da Regaleira wells, back before dinner.', slot: 'afternoon', tags: ['nature', 'culture'], price: 28 },
-      { title: 'Time Out Market tasting', detail: 'One small plate from three different counters.', slot: 'afternoon', tags: ['food'], price: 22 },
-      { title: 'Fado in Mouraria', detail: 'A small room, two singers, no amplification.', slot: 'evening', tags: ['culture', 'nightlife'], price: 25 },
-      { title: 'Bairro Alto rooftop', detail: 'Sunset over the Tagus, then bar-hop downhill.', slot: 'evening', tags: ['nightlife', 'relax'], price: 18 },
-      { title: 'Cais do Sodré seafood', detail: 'Grilled sardines and vinho verde at a standing counter.', slot: 'evening', tags: ['food'], price: 24 },
+      { id: 'miradouro-da-graca-sunrise', title: 'Miradouro da Graça sunrise', detail: 'The city before the tour groups, with a coffee from the kiosk.', slot: 'morning', tags: ['relax', 'culture'], price: 3 },
+      { id: 'alfama-market-breakfast', title: 'Alfama market breakfast', detail: 'Pastéis de nata and a galão in a tiled corner café.', slot: 'morning', tags: ['food', 'culture'], price: 7 },
+      { id: 'lx-factory-browse', title: 'LX Factory browse', detail: 'Bookshops, print studios and rooftop views under the bridge.', slot: 'morning', tags: ['shopping', 'culture'], price: 0 },
+      { id: 'belem-and-the-river', title: 'Belém and the river', detail: 'Jerónimos cloisters, then walk the waterfront to the tower.', slot: 'afternoon', tags: ['culture', 'nature'], price: 12 },
+      { id: 'sintra-day-trip', title: 'Sintra day trip', detail: 'Train out, Quinta da Regaleira wells, back before dinner.', slot: 'afternoon', tags: ['nature', 'culture'], price: 28 },
+      { id: 'time-out-market-tasting', title: 'Time Out Market tasting', detail: 'One small plate from three different counters.', slot: 'afternoon', tags: ['food'], price: 22 },
+      { id: 'fado-in-mouraria', title: 'Fado in Mouraria', detail: 'A small room, two singers, no amplification.', slot: 'evening', tags: ['culture', 'nightlife'], price: 25 },
+      { id: 'bairro-alto-rooftop', title: 'Bairro Alto rooftop', detail: 'Sunset over the Tagus, then bar-hop downhill.', slot: 'evening', tags: ['nightlife', 'relax'], price: 18 },
+      { id: 'cais-do-sodre-seafood', title: 'Cais do Sodré seafood', detail: 'Grilled sardines and vinho verde at a standing counter.', slot: 'evening', tags: ['food'], price: 24 },
     ],
   },
   {
@@ -83,17 +80,16 @@ export const CITIES: City[] = [
     country: 'Indonesia',
     tagline: 'Rice terraces, reef breaks, long slow afternoons.',
     dailyBudget: 78,
-    verifiedAt: '2026-11-24',
     items: [
-      { title: 'Tegallalang terrace walk', detail: 'Start at 7am, walk the ridge path before the heat and buses.', slot: 'morning', tags: ['nature', 'relax'], price: 6 },
-      { title: 'Ubud morning market', detail: 'Fruit, incense and offerings; breakfast at a warung nearby.', slot: 'morning', tags: ['food', 'culture'], price: 5 },
-      { title: 'Sunrise surf lesson', detail: 'Soft-top and a local instructor at Batu Bolong.', slot: 'morning', tags: ['nature', 'relax'], price: 22 },
-      { title: 'Temple and water blessing', detail: 'Tirta Empul with a guide who explains the ritual properly.', slot: 'afternoon', tags: ['culture', 'relax'], price: 15 },
-      { title: 'Scooter to a hidden beach', detail: 'South coast limestone coves; go early and carry water.', slot: 'afternoon', tags: ['nature'], price: 10 },
-      { title: 'Canggu café afternoon', detail: 'Work, read, swim; the point is to do very little.', slot: 'afternoon', tags: ['relax', 'food'], price: 12 },
-      { title: 'Jimbaran seafood grill', detail: 'Tables on the sand, snapper and sambal, bare feet.', slot: 'evening', tags: ['food'], price: 26 },
-      { title: 'Kecak dance at Uluwatu', detail: 'Cliff temple at sunset, then dinner on the way back.', slot: 'evening', tags: ['culture'], price: 18 },
-      { title: 'Beach club sunset', detail: 'One drink, a lounger and the indian ocean going dark.', slot: 'evening', tags: ['nightlife', 'relax'], price: 20 },
+      { id: 'tegallalang-terrace-walk', title: 'Tegallalang terrace walk', detail: 'Start at 7am, walk the ridge path before the heat and buses.', slot: 'morning', tags: ['nature', 'relax'], price: 6 },
+      { id: 'ubud-morning-market', title: 'Ubud morning market', detail: 'Fruit, incense and offerings; breakfast at a warung nearby.', slot: 'morning', tags: ['food', 'culture'], price: 5 },
+      { id: 'sunrise-surf-lesson', title: 'Sunrise surf lesson', detail: 'Soft-top and a local instructor at Batu Bolong.', slot: 'morning', tags: ['nature', 'relax'], price: 22 },
+      { id: 'temple-and-water-blessing', title: 'Temple and water blessing', detail: 'Tirta Empul with a guide who explains the ritual properly.', slot: 'afternoon', tags: ['culture', 'relax'], price: 15 },
+      { id: 'scooter-to-a-hidden-beach', title: 'Scooter to a hidden beach', detail: 'South coast limestone coves; go early and carry water.', slot: 'afternoon', tags: ['nature'], price: 10 },
+      { id: 'canggu-cafe-afternoon', title: 'Canggu café afternoon', detail: 'Work, read, swim; the point is to do very little.', slot: 'afternoon', tags: ['relax', 'food'], price: 12 },
+      { id: 'jimbaran-seafood-grill', title: 'Jimbaran seafood grill', detail: 'Tables on the sand, snapper and sambal, bare feet.', slot: 'evening', tags: ['food'], price: 26 },
+      { id: 'kecak-dance-at-uluwatu', title: 'Kecak dance at Uluwatu', detail: 'Cliff temple at sunset, then dinner on the way back.', slot: 'evening', tags: ['culture'], price: 18 },
+      { id: 'beach-club-sunset', title: 'Beach club sunset', detail: 'One drink, a lounger and the indian ocean going dark.', slot: 'evening', tags: ['nightlife', 'relax'], price: 20 },
     ],
   },
   {
@@ -102,17 +98,16 @@ export const CITIES: City[] = [
     country: 'France',
     tagline: 'Bakery mornings, long walks, one perfect museum.',
     dailyBudget: 165,
-    verifiedAt: '2026-11-24',
     items: [
-      { title: 'Boulangerie breakfast', detail: 'Croissant, pain au chocolat, a bench in a small square.', slot: 'morning', tags: ['food', 'relax'], price: 8 },
-      { title: 'Marché d’Aligre', detail: 'Cheese, olives and a coffee among the market stalls.', slot: 'morning', tags: ['food', 'culture'], price: 10 },
-      { title: 'Montmartre before crowds', detail: 'Up the side streets, down through the vineyard.', slot: 'morning', tags: ['culture', 'relax'], price: 0 },
-      { title: 'One museum, properly', detail: 'Pick Orsay or l’Orangerie; two hours, one wing, no rush.', slot: 'afternoon', tags: ['culture'], price: 16 },
-      { title: 'Seine walk to Île Saint-Louis', detail: 'Booksellers, bridges, an ice cream on the way.', slot: 'afternoon', tags: ['relax', 'culture'], price: 5 },
-      { title: 'Le Marais browsing', detail: 'Vintage, concept stores and a falafel stop.', slot: 'afternoon', tags: ['shopping', 'food'], price: 14 },
-      { title: 'Natural wine bar', detail: 'A small list, a plate of comté, no reservation needed early.', slot: 'evening', tags: ['food', 'nightlife'], price: 30 },
-      { title: 'Canal Saint-Martin picnic', detail: 'Bread, cheese and a bottle from the corner shop.', slot: 'evening', tags: ['relax', 'food'], price: 18 },
-      { title: 'Jazz cellar in Saint-Germain', detail: 'Tight room, late set, one drink minimum.', slot: 'evening', tags: ['nightlife', 'culture'], price: 24 },
+      { id: 'boulangerie-breakfast', title: 'Boulangerie breakfast', detail: 'Croissant, pain au chocolat, a bench in a small square.', slot: 'morning', tags: ['food', 'relax'], price: 8 },
+      { id: 'marche-daligre', title: 'Marché d’Aligre', detail: 'Cheese, olives and a coffee among the market stalls.', slot: 'morning', tags: ['food', 'culture'], price: 10 },
+      { id: 'montmartre-before-crowds', title: 'Montmartre before crowds', detail: 'Up the side streets, down through the vineyard.', slot: 'morning', tags: ['culture', 'relax'], price: 0 },
+      { id: 'one-museum-properly', title: 'One museum, properly', detail: 'Pick Orsay or l’Orangerie; two hours, one wing, no rush.', slot: 'afternoon', tags: ['culture'], price: 16 },
+      { id: 'seine-walk-to-ile-saint-louis', title: 'Seine walk to Île Saint-Louis', detail: 'Booksellers, bridges, an ice cream on the way.', slot: 'afternoon', tags: ['relax', 'culture'], price: 5 },
+      { id: 'le-marais-browsing', title: 'Le Marais browsing', detail: 'Vintage, concept stores and a falafel stop.', slot: 'afternoon', tags: ['shopping', 'food'], price: 14 },
+      { id: 'natural-wine-bar', title: 'Natural wine bar', detail: 'A small list, a plate of comté, no reservation needed early.', slot: 'evening', tags: ['food', 'nightlife'], price: 30 },
+      { id: 'canal-saint-martin-picnic', title: 'Canal Saint-Martin picnic', detail: 'Bread, cheese and a bottle from the corner shop.', slot: 'evening', tags: ['relax', 'food'], price: 18 },
+      { id: 'jazz-cellar-in-saint-germain', title: 'Jazz cellar in Saint-Germain', detail: 'Tight room, late set, one drink minimum.', slot: 'evening', tags: ['nightlife', 'culture'], price: 24 },
     ],
   },
 ];
@@ -129,7 +124,7 @@ export const SLOTS: Slot[] = ['morning', 'afternoon', 'evening'];
 function closedOn(item: Item, date: string | undefined): boolean {
   if (!date) return false;
   const weekday = new Date(`${date}T12:00:00Z`).getUTCDay();
-  return (VENUE_META[item.title] ?? DEFAULT_META).closedDays.includes(weekday);
+  return getVenueMeta(item.id).closedDays.includes(weekday);
 }
 
 function dayDate(startDate: string | undefined, index: number): string | undefined {
@@ -148,7 +143,7 @@ function minutes(value: string) {
 
 /** Can this stop fit its slot at all, using curated hours and visit length? */
 function fitsSlot(item: Item, slot: Slot): boolean {
-  const meta = VENUE_META[item.title] ?? DEFAULT_META;
+  const meta = getVenueMeta(item.id);
   const open = minutes(meta.open);
   const rawClose = minutes(meta.close);
   const close = rawClose <= open ? rawClose + 1440 : rawClose;

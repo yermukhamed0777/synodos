@@ -247,3 +247,33 @@ USD-equivalent estimates, deterministic straight-line estimates and curated fact
 Unchanged and human only: Vercel dashboard confirmation, signed desktop installers, the seven-day
 student pilot, and any account/consent decision. The "capped at three days" copy is still current and
 accurate in the source (`Planner.tsx:279`), so no copy change was needed.
+
+## 2026-11-29 — M1-1 per-stop ledger
+
+Developed on `hermes/synodos-m1-1` from `3a4c2e24e55744b9cbfd59db028a9b012cbac7da`.
+All 36 stops have stable, explicit IDs. The planner shows the source, check date, confidence,
+and supported claim, or an unknown status. Stops restored from a v1 save are resolved back
+to their canonical catalog entries. An unresolvable save produces a visible message.
+The Belém regression checks that Monday remains blocked after a display-title change.
+
+| Command | Observed result |
+|---|---|
+| `npm.cmd ci` | Exit 0. Installed 138 packages. npm reported no vulnerabilities and flagged the pending esbuild install-script approval. |
+| `npm.cmd run verify` on the clean base | Exit 0. Typecheck, lint, 36 tests, production build and artifact checks passed. |
+| `npm.cmd run verify` with M1-1 | Exit 0. Typecheck, lint, 39 tests, production build and artifact checks passed. |
+| `npm.cmd run validate:matrix` | Exit 0. 196 combinations, 476 days, 476 rebuilds, zero hard conflicts, duplicates or incomplete builds. Matrix hash still `f85b4f30002cb31f6ee94a6c05e86a143fa7816efc48d855426291c18eca22dd`. |
+| `npm.cmd run test:e2e` | Exit 0. Browser smoke passed, including sourced and unknown evidence, save and reload, and an unresolved legacy save. |
+| `npm.cmd run verify:variants` | Exit 0. Root and `/synodos` exports passed. |
+
+### Evidence gaps
+
+Coverage is 22 of 36 stops with at least one supported claim. Sourcing a place or activity
+leaves its other details unconfirmed unless the source entry explicitly covers them.
+M1-1 remains open against the backlog's full-coverage target.
+
+| City | Sourced | Stops with unknown evidence |
+|---|---:|---|
+| Tokyo | 8 of 9 | Onsen and early night |
+| Lisbon | 5 of 9 | Alfama market breakfast, LX Factory browse, Fado in Mouraria, Bairro Alto rooftop |
+| Bali | 4 of 9 | Ubud morning market, Sunrise surf lesson, Scooter to a hidden beach, Canggu café afternoon, Beach club sunset |
+| Paris | 5 of 9 | Boulangerie breakfast, One museum, properly, Natural wine bar, Jazz cellar in Saint-Germain |

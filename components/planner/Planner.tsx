@@ -6,6 +6,7 @@ import { formatMinutes, validatePlan } from '@/lib/feasibility';
 import { emit } from '@/lib/events';
 import { validatePlannerInput } from '@/lib/planner-input';
 import { parseSavedPlan, SAVED_PLAN_KEY, serializeSavedPlan } from '@/lib/saved-plan';
+import { getStopEvidence } from '@/lib/venue-meta';
 import {
   budgetBreakdown,
   buildItineraryWithStatus,
@@ -42,13 +43,18 @@ export function Planner() {
   const [copied, setCopied] = useState(false);
   const [notice, setNotice] = useState('');
   const [inputError, setInputError] = useState('');
+  const [restoreError, setRestoreError] = useState('');
 
   const city = useMemo(() => CITIES.find((c) => c.id === cityId) ?? CITIES[0], [cityId]);
 
-  // Restore a previously saved plan, ignoring corrupt or outdated payloads.
   useEffect(() => {
-    const restored = parseSavedPlan(window.localStorage.getItem(SAVED_PLAN_KEY));
-    if (!restored) return;
+    const raw = window.localStorage.getItem(SAVED_PLAN_KEY);
+    if (raw === null) return;
+    const restored = parseSavedPlan(raw);
+    if (!restored) {
+      setRestoreError('Your saved plan could not be restored. Build a new plan to continue.');
+      return;
+    }
     setCityId(restored.city.id);
     setNights(restored.days.length);
     setTravellers(restored.travellers);
@@ -80,6 +86,7 @@ export function Planner() {
       return;
     }
     setInputError('');
+    setRestoreError('');
     const { days, limited } = buildItineraryWithStatus(city, nights, interests, startDate);
     setResult({ city, days: days.length ? days : [], travellers });
     setNotice(
@@ -281,6 +288,7 @@ export function Planner() {
       </div>
 
       <div id="plan-result" className="planner-result" aria-live="polite">
+        {restoreError && <p className="planner-limit" role="status">{restoreError}</p>}
         {!result && (
           <div className="planner-empty">
             <span className="eyebrow eyebrow--purple">Ready when you are</span>
@@ -305,7 +313,6 @@ export function Planner() {
                 <p className="muted" style={{ fontSize: 13, margin: 0 }}>
                   {result.travellers} traveller{result.travellers > 1 ? 's' : ''} · {result.city.country}
                 </p>
-                <span className="verified">Checked {result.city.verifiedAt} · curated dataset</span>
               </div>
               {budget && (
                 <div className="budget">
@@ -344,6 +351,7 @@ export function Planner() {
             )}
 
             <div className="plan-days">
+              <p className="muted">Stop evidence covers the claim shown. Confirm hours, availability and prices before you travel.</p>
               {result.days.map((day) => {
                 const dc = check?.days.find((c) => c.day === day.day);
                 return (
@@ -366,6 +374,7 @@ export function Planner() {
                   )}
                   {(['morning', 'afternoon', 'evening'] as const).map((slot) => {
                     const item = day[slot];
+                    const evidence = getStopEvidence(item.id);
                     const leg = dc?.legs.find((l) => l.slot === slot);
                     return (
                       <div className="plan-slot" key={slot}>
@@ -382,6 +391,15 @@ export function Planner() {
                             <a className="plan-map" href={mapLink(result.city, item)} target="_blank" rel="noreferrer">Map ↗</a>
                             <em>~${item.price} USD</em>
                           </div>
+                          <p className="stop-evidence">
+                            {evidence.status === 'sourced' ? (
+                              <>
+                                <a href={evidence.source.url} target="_blank" rel="noreferrer">{evidence.source.name}</a>
+                                {' · Checked '}<time dateTime={evidence.checkedAt}>{evidence.checkedAt}</time>
+                                {' · '}{evidence.confidence} confidence. {evidence.supports}
+                              </>
+                            ) : 'Stop evidence unknown. Scheduling uses a curated estimate.'}
+                          </p>
                         </div>
                       </div>
                     );

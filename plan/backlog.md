@@ -121,8 +121,9 @@ Gate: `P1-1` and `P1-2` were **re-authorised 2026-11-26** and are now `DONE (202
 ## Midterm
 
 - [ ] **`M1-1` — Per-stop verification ledger.** `OPEN`
-  - Surface: `lib/itineraries.ts:1-29,23` (city-level `verifiedAt` only), `lib/venue-meta.ts:1-14,66-73` (title-keyed lookup, `DEFAULT_META`), `Planner.tsx:254`.
-  - Exit: 100% of items carry `source`, `checkedAt`, confidence; a test asserts coverage and the exact-title lookup cannot silently degrade.
+  - Implemented on the review branch: stable stop IDs, a stop-level evidence ledger, explicit unknown states and v1 save recovery. The real-catalog test checks ID coverage, and Belém's Monday-closure test exercises title-independent lookup.
+  - Evidence coverage is 22 of 36 stops. See the November 29 entry in `progress.md` for the remaining stops by city.
+  - Exit: all items carry `source`, `checkedAt` and confidence. Each source must identify the claim it supports.
 
 - [ ] **`M1-2` — Hard-constraint solver with per-day dates and timezones.** `OPEN`
   - Surface: `lib/feasibility.ts:27,61-66,68-119,121-128`; `docs/REVISED_PLAN.md:7,24,77,90`.

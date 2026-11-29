@@ -57,6 +57,12 @@ test('built site, planner and privacy page work in a real browser', async (t) =>
   const price = await page.locator('.plan-tags em').first().textContent();
   assert.ok(price?.includes('USD'), `unexpected price label: ${price}`);
   assert.ok(await page.locator('.feasibility').isVisible());
+  assert.equal(await page.locator('.stop-evidence').count(), titles.length);
+  const checked = page.locator('.stop-evidence').filter({ hasText: 'Meiji Jingu' });
+  assert.equal(await checked.getByRole('link').getAttribute('href'), 'https://www.meijijingu.or.jp/en/visit/');
+  assert.equal(await checked.locator('time').getAttribute('datetime'), '2026-11-29');
+  assert.match(await checked.innerText(), /high confidence/);
+  assert.ok(await page.getByText('Stop evidence unknown', { exact: false }).first().isVisible());
 
   await page.locator('.plan-rebuild').first().click();
   assert.equal(await page.locator('.plan-day').count(), 3);
@@ -80,6 +86,18 @@ test('built site, planner and privacy page work in a real browser', async (t) =>
   await page.reload({ waitUntil: 'networkidle' });
   assert.ok(await page.getByRole('button', { name: /Saved/ }).isVisible(), 'plan was not restored');
   assert.equal(await page.locator('.plan-day').count(), 3);
+  assert.equal(await page.locator('.stop-evidence').count(), 9);
+
+  await page.evaluate(() => {
+    const key = 'synodos_saved_plan_v1';
+    const plan = JSON.parse(localStorage.getItem(key) ?? '{}');
+    plan.days[0].morning.title = 'Unrecognised legacy stop';
+    delete plan.days[0].morning.id;
+    localStorage.setItem(key, JSON.stringify(plan));
+  });
+  await page.reload({ waitUntil: 'networkidle' });
+  assert.ok(await page.getByText('Your saved plan could not be restored', { exact: false }).isVisible());
+  assert.equal(await page.locator('.plan-day').count(), 0);
 
   await page.goto(`${origin}/synodos/privacy/`, { waitUntil: 'networkidle' });
   assert.match(await page.title(), /Privacy/);
