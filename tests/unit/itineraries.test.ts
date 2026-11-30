@@ -10,9 +10,10 @@ import {
   mapLink,
   maxDaysFor,
   rebuildDay,
+  replaceStop,
   SLOTS,
 } from '../../lib/itineraries';
-import { validatePlan } from '../../lib/feasibility';
+import { validateDay, validatePlan } from '../../lib/feasibility';
 
 const interests = ['food', 'culture'] as const;
 
@@ -67,6 +68,30 @@ test('rebuild ignores an out-of-range index', () => {
   const city = CITIES[0];
   const days = buildItinerary(city, 2, [...interests]);
   assert.deepEqual(rebuildDay(city, days, 99, [...interests]), days);
+});
+
+test('replacing a closed Monday stop keeps all other stops and checks the revised transfers', () => {
+  const city = CITIES[1];
+  const startDate = '2026-11-29';
+  const [sunday, monday] = buildItinerary(city, 2, [...interests], startDate);
+  // Shift the afternoon assignments to model a saved trip with a disrupted Monday.
+  const days = [{ ...sunday, afternoon: monday.afternoon }, { ...monday, afternoon: sunday.afternoon }];
+  assert.match(validateDay(days[1], '2026-11-30').hard.join(' '), /closed on Monday/);
+  const repair = replaceStop(city, days, 1, 'afternoon', [...interests], startDate);
+  assert.ok(repair);
+  assert.equal(repair.previous.id, 'belem-and-the-river');
+  assert.equal(repair.replacement.id, 'sintra-day-trip');
+  assert.equal(repair.days[0], days[0]);
+  assert.equal(repair.days[1].morning, days[1].morning);
+  assert.equal(repair.days[1].evening, days[1].evening);
+  assert.equal(validateDay(repair.days[1], '2026-11-30').feasible, true);
+});
+
+test('a fully allocated itinerary leaves the day unchanged when every alternative is used', () => {
+  const city = CITIES[0];
+  const date = '2026-11-27';
+  const days = buildItinerary(city, 3, [...interests], date);
+  assert.equal(replaceStop(city, days, 0, 'morning', [...interests], date), null);
 });
 
 test('budget is USD, a range, and category shares sum to one', () => {

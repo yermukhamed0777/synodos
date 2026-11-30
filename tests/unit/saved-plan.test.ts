@@ -8,6 +8,7 @@ const plan = {
   city,
   days: buildItinerary(city, maxDaysFor(city), ['food', 'culture'], '2026-11-27'),
   travellers: 2,
+  startDate: '2026-11-27',
 };
 
 test('a saved plan round-trips with its city reconstructed from curated data', () => {
@@ -15,6 +16,7 @@ test('a saved plan round-trips with its city reconstructed from curated data', (
   assert.ok(restored);
   assert.equal(restored.city.id, city.id);
   assert.equal(restored.travellers, 2);
+  assert.equal(restored.startDate, '2026-11-27');
   assert.deepEqual(restored.days, plan.days);
   assert.match(SAVED_PLAN_KEY, /_v1$/);
 });
@@ -35,6 +37,7 @@ test('pre-ID v1 plans recover canonical stops and preserve the itinerary order',
   const restored = parseSavedPlan(JSON.stringify(legacy));
   assert.ok(restored);
   assert.deepEqual(restored.days, days);
+  assert.equal(restored.startDate, undefined);
   assert.equal(restored.days[0].afternoon, days[0].afternoon);
 
   legacy.days[0].afternoon.title = 'Unrecognised legacy stop';
@@ -65,4 +68,7 @@ test('a payload with an unknown stop or bad traveller count is rejected', () => 
   const badTravellers = JSON.parse(serializeSavedPlan(plan)) as { travellers: number };
   badTravellers.travellers = 99;
   assert.equal(parseSavedPlan(JSON.stringify(badTravellers)), null);
+
+  const invalidDate = { ...JSON.parse(serializeSavedPlan(plan)), startDate: '2026-02-30' };
+  assert.equal(parseSavedPlan(JSON.stringify(invalidDate)), null);
 });

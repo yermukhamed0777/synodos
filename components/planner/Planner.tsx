@@ -4,8 +4,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { BASE_PATH } from '@/lib/site';
 import { formatMinutes, validatePlan } from '@/lib/feasibility';
 import { emit } from '@/lib/events';
-import { validatePlannerInput } from '@/lib/planner-input';
-import { parseSavedPlan, SAVED_PLAN_KEY, serializeSavedPlan } from '@/lib/saved-plan';
+import { isIsoDate, validatePlannerInput } from '@/lib/planner-input';
+import { parseSavedPlan, SAVED_PLAN_KEY, serializeSavedPlan, type SavedPlan } from '@/lib/saved-plan';
 import { getStopEvidence } from '@/lib/venue-meta';
 import {
   budgetBreakdown,
@@ -18,12 +18,10 @@ import {
   mapLink,
   maxDaysFor,
   rebuildDayWithStatus,
-  type City,
+  replaceStop,
   type Interest,
-  type PlannedDay,
+  type Slot,
 } from '@/lib/itineraries';
-
-type Result = { city: City; days: PlannedDay[]; travellers: number } | null;
 
 export function Planner() {
   const [mode, setMode] = useState<'know' | 'choose'>('know');
@@ -38,10 +36,11 @@ export function Planner() {
   });
   const [recommendation, setRecommendation] = useState('');
   const [interests, setInterests] = useState<Interest[]>(['food', 'culture']);
-  const [result, setResult] = useState<Result>(null);
+  const [result, setResult] = useState<SavedPlan | null>(null);
   const [saved, setSaved] = useState(false);
   const [copied, setCopied] = useState(false);
   const [notice, setNotice] = useState('');
+  const [repairNotice, setRepairNotice] = useState<{ day: number; text: string } | null>(null);
   const [inputError, setInputError] = useState('');
   const [restoreError, setRestoreError] = useState('');
 
@@ -58,6 +57,7 @@ export function Planner() {
     setCityId(restored.city.id);
     setNights(restored.days.length);
     setTravellers(restored.travellers);
+    if (restored.startDate) setStartDate(restored.startDate);
     setResult(restored);
     setSaved(true);
   }, []);
@@ -87,8 +87,9 @@ export function Planner() {
     }
     setInputError('');
     setRestoreError('');
+    setRepairNotice(null);
     const { days, limited } = buildItineraryWithStatus(city, nights, interests, startDate);
-    setResult({ city, days: days.length ? days : [], travellers });
+    setResult({ city, days, travellers, startDate });
     setNotice(
       limited
         ? 'The curated dataset could not fill every requested day with open stops. Only complete days are shown — no attractions were invented.'
@@ -104,12 +105,13 @@ export function Planner() {
 
   const rebuild = (index: number) => {
     if (!result) return;
+    setRepairNotice(null);
     const { days, changed, limited } = rebuildDayWithStatus(
       result.city,
       result.days,
       index,
       interests,
-      startDate
+      result.startDate ?? (isIsoDate(startDate) ? startDate : undefined)
     );
     setResult({ ...result, days });
     setNotice(
@@ -120,6 +122,29 @@ export function Planner() {
           : 'This is already the best curated fit for this day and date.'
     );
     setSaved(false);
+    emit('plan_rebuilt');
+  };
+
+  const repairStop = (index: number, slot: Slot) => {
+    if (!result) return;
+    const date = result.startDate ?? startDate;
+    const day = index + 1;
+    if (!isIsoDate(date)) {
+      setRepairNotice({ day, text: 'Choose a valid start date before replacing a stop.' });
+      return;
+    }
+    const repair = replaceStop(result.city, result.days, index, slot, interests, date);
+    if (!repair) {
+      setRepairNotice({ day, text: `No unused ${slot} stop fits the curated schedule. Your plan is unchanged.` });
+      return;
+    }
+    setResult({ ...result, days: repair.days, startDate: date });
+    setSaved(false);
+    setCopied(false);
+    setRepairNotice({
+      day,
+      text: `${repair.replacement.title} replaces ${repair.previous.title}. Estimated stop cost: $${repair.previous.price} → $${repair.replacement.price} USD. Check availability before you go.`,
+    });
     emit('plan_rebuilt');
   };
 
@@ -163,7 +188,10 @@ export function Planner() {
   const breakdown = result ? budgetBreakdown(result.city, result.days.length, result.travellers) : [];
   const handoffs = result ? handoffLinks(result.city) : [];
   const check = useMemo(
-    () => (result ? validatePlan(result.days, startDate) : null),
+    () => {
+      const date = result?.startDate ?? startDate;
+      return result && isIsoDate(date) ? validatePlan(result.days, date) : null;
+    },
     [result, startDate]
   );
   const dayOptions = Array.from({ length: Math.max(0, maxDaysFor(city) - 1) }, (_, i) => i + 2);
@@ -357,7 +385,7 @@ export function Planner() {
                 return (
                 <article className="plan-day" key={day.day}>
                   <div className="plan-day-head">
-                    <span className="plan-day-no">Day {day.day}</span>
+                    <span className="plan-day-no">Day {day.day}{dc && <> · <time dateTime={dc.date}>{dc.date}</time></>}</span>
                     <div className="plan-day-actions">
                       <span className={`day-status ${dc?.feasible ? 'ok' : 'warn'}`}>
                         {dc?.feasible ? 'Feasible' : `${dc?.warnings.length ?? 0} warnings`}
@@ -367,6 +395,9 @@ export function Planner() {
                       </button>
                     </div>
                   </div>
+                  {repairNotice?.day === day.day && (
+                    <p className="planner-limit" role="status">{repairNotice.text}</p>
+                  )}
                   {dc && dc.warnings.length > 0 && (
                     <ul className="day-warnings">
                       {dc.warnings.map((w) => <li key={w}>{w}</li>)}
@@ -390,6 +421,9 @@ export function Planner() {
                             {item.tags.map((t) => <span key={t}>{t}</span>)}
                             <a className="plan-map" href={mapLink(result.city, item)} target="_blank" rel="noreferrer">Map ↗</a>
                             <em>~${item.price} USD</em>
+                            <button type="button" className="plan-rebuild" aria-label={`Replace ${item.title} on day ${day.day}`} onClick={() => repairStop(day.day - 1, slot)}>
+                              Replace stop
+                            </button>
                           </div>
                           <p className="stop-evidence">
                             {evidence.status === 'sourced' ? (

@@ -7,7 +7,7 @@ import { getStopEvidence, getVenueMeta, VENUE_META } from '../../lib/venue-meta'
 test('the real catalog has one metadata entry per stop and truthful evidence states', () => {
   const ids = new Set<string>();
   const legacyTitles = new Set<string>();
-  const statuses = new Set<string>();
+  const unknown = new Set<string>();
   for (const city of CITIES) {
     for (const stop of city.items) {
       assert.match(stop.id, /^[a-z0-9]+(?:-[a-z0-9]+)*$/);
@@ -21,7 +21,6 @@ test('the real catalog has one metadata entry per stop and truthful evidence sta
       legacyTitles.add(`${city.id}/${meta.legacyTitle}`);
 
       const evidence = getStopEvidence(stop.id);
-      statuses.add(evidence.status);
       if (evidence.status === 'sourced') {
         assert.equal(new URL(evidence.source.url).protocol, 'https:');
         assert.ok(evidence.source.name.trim());
@@ -29,10 +28,15 @@ test('the real catalog has one metadata entry per stop and truthful evidence sta
         assert.match(evidence.confidence, /^(high|medium)$/);
         assert.ok(evidence.supports.trim());
       } else {
+        unknown.add(stop.id);
         assert.deepEqual(evidence, { status: 'unknown' });
       }
     }
   }
   assert.deepEqual(ids, new Set(Object.keys(VENUE_META)));
-  assert.deepEqual(statuses, new Set(['sourced', 'unknown']));
+  assert.equal(ids.size - unknown.size, 30);
+  assert.deepEqual(unknown, new Set([
+    'onsen-and-early-night', 'alfama-market-breakfast', 'scooter-to-a-hidden-beach',
+    'beach-club-sunset', 'boulangerie-breakfast', 'natural-wine-bar',
+  ]));
 });

@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { launchBrowser, startStaticServer } from './helpers';
+import { buildItinerary, CITIES } from '../../lib/itineraries';
+import { SAVED_PLAN_KEY, serializeSavedPlan } from '../../lib/saved-plan';
 
 test('built site, planner and privacy page work in a real browser', async (t) => {
   const { server, origin } = await startStaticServer();
@@ -108,6 +110,33 @@ test('built site, planner and privacy page work in a real browser', async (t) =>
   assert.match(await lxFactory.innerText(), /hours remain unconfirmed/);
   const alfama = page.locator('.plan-slot').filter({ hasText: 'Alfama market breakfast' }).locator('.stop-evidence');
   assert.match(await alfama.innerText(), /Stop evidence unknown/);
+
+  const lisbon = CITIES[1];
+  const startDate = '2026-11-29';
+  const [sunday, monday] = buildItinerary(lisbon, 2, ['food', 'culture'], startDate);
+  const disrupted = [{ ...sunday, afternoon: monday.afternoon }, { ...monday, afternoon: sunday.afternoon }];
+  await page.evaluate(([key, value]) => localStorage.setItem(key, value), [
+    SAVED_PLAN_KEY, serializeSavedPlan({ city: lisbon, days: disrupted, travellers: 2, startDate }),
+  ]);
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.reload({ waitUntil: 'networkidle' });
+  await page.getByText(/Belém and the river is closed on Monday/).waitFor();
+  const before = await page.locator('.plan-slot strong').allTextContents();
+  await page.getByRole('button', { name: 'Replace Belém and the river on day 2' }).click();
+  await page.getByText(/Sintra day trip replaces Belém and the river/).waitFor();
+  const after = await page.locator('.plan-slot strong').allTextContents();
+  assert.deepEqual(after, before.map((title, i) => i === 4 ? 'Sintra day trip' : title));
+  assert.match(await page.locator('.planner-limit').innerText(), /\$12 → \$28 USD/);
+  assert.equal(await page.locator('.day-warnings').getByText(/is closed on Monday/).count(), 0);
+  for (const width of [375, 768, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    assert.ok(await page.getByRole('button', { name: 'Replace Sintra day trip on day 2' }).isVisible());
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  }
+  await page.getByRole('button', { name: /Save plan/ }).click();
+  await page.reload({ waitUntil: 'networkidle' });
+  assert.deepEqual(await page.locator('.plan-slot strong').allTextContents(), after);
+  assert.equal(await page.locator('.plan-day').nth(1).locator('time[datetime="2026-11-30"]').count(), 1);
 
   await page.goto(`${origin}/synodos/privacy/`, { waitUntil: 'networkidle' });
   assert.match(await page.title(), /Privacy/);

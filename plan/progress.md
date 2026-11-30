@@ -305,9 +305,18 @@ with at least one sourced claim. M1-1 remains open against the full-coverage tar
 | Bali | 7 / 9 | Scooter to a hidden beach needs a destination and route. Beach club sunset needs a named club. |
 | Paris | 7 / 9 | Boulangerie breakfast and Natural wine bar each need a named venue. |
 
+Prior ledger baseline (22 of 36), retained for comparison:
+
 | City | Sourced | Stops with unknown evidence |
 |---|---:|---|
 | Tokyo | 8 of 9 | Onsen and early night |
 | Lisbon | 5 of 9 | Alfama market breakfast, LX Factory browse, Fado in Mouraria, Bairro Alto rooftop |
 | Bali | 4 of 9 | Ubud morning market, Sunrise surf lesson, Scooter to a hidden beach, Canggu café afternoon, Beach club sunset |
 | Paris | 5 of 9 | Boulangerie breakfast, One museum, properly, Natural wine bar, Jazz cellar in Saint-Germain |
+
+## 2026-11-30 — Review the evidence ledger and replace one disrupted stop
+
+- Reviewed the eight new source claims at PR #2. The Musée d’Orsay page blocked this review with HTTP 403, so its entry now points to the Paris tourism office's verified visitor listing with medium confidence. The other links support the named options; they do not establish availability or every detail in the itinerary. Coverage remains 30/36, with the six missing stops explicitly unknown.
+- The planner can replace a selected stop with an unused candidate in the same slot. It validates the entire revised day using the trip date, curated hours and transfer estimates. Every other stop stays put. The planner shows the changed USD stop estimate or explains that no alternative fits.
+- Saved plans preserve the start date. Legacy saves without a date still restore, and stable IDs still resolve renamed stops to the current catalog.
+- `npm.cmd run verify` passed typecheck, lint, 42 unit tests, static build and export checks. `npm.cmd run validate:matrix` passed 196 combinations and 476 existing rebuilds with zero hard conflicts. `npm.cmd run test:e2e` passed the Monday Belém replacement, unchanged surrounding stops, dated reload and overflow checks at 375, 768 and 1440 px. `npm.cmd run verify:variants` passed both exports.

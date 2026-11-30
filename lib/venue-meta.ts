@@ -250,9 +250,9 @@ const SOURCES: Partial<Record<VenueId, SourceEvidence>> = {
   },
   'one-museum-properly': {
     status: 'sourced',
-    source: { name: 'Musée d’Orsay', url: 'https://www.musee-orsay.fr/en/visit' },
-    checkedAt: '2026-11-29', confidence: 'high',
-    supports: 'Publishes visitor information for the Orsay option. Consult the Orangerie separately if you choose it.',
+    source: { name: 'Paris je t’aime', url: 'https://parisjetaime.com/eng/culture/musee-d-orsay-p3592' },
+    checkedAt: '2026-11-30', confidence: 'medium',
+    supports: 'The Paris tourism office lists visitor information for Orsay. Consult the Orangerie separately if you choose it.',
   },
   'jazz-cellar-in-saint-germain': {
     status: 'sourced',
