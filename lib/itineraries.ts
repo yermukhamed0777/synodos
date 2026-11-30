@@ -1,4 +1,5 @@
 import { getVenueMeta, type VenueId } from './venue-meta';
+import { validateDay } from './feasibility';
 
 export type Slot = 'morning' | 'afternoon' | 'evening';
 
@@ -315,6 +316,32 @@ export function rebuildDay(
   startDate?: string
 ): PlannedDay[] {
   return rebuildDayWithStatus(city, currentDays, index, interests, startDate).days;
+}
+
+/** Replace one unavailable stop using the trip's calendar date and curated timings. */
+export function replaceStop(
+  city: City, days: PlannedDay[], index: number, slot: Slot, interests: Interest[], startDate: string
+) {
+  const current = days[index];
+  const date = Number.isInteger(index) && current ? dayDate(startDate, index) : undefined;
+  if (!date) return null;
+
+  const used = new Set(days.flatMap((day) => SLOTS.map((key) => day[key].id)));
+  const score = (item: Item) => item.tags.filter((tag) => interests.includes(tag)).length;
+  const candidates = city.items
+    .filter((item) => item.slot === slot && !used.has(item.id) && fitsSlot(item, slot))
+    .sort((a, b) => score(b) - score(a) || a.price - b.price);
+  for (const item of candidates) {
+    const revised = { ...current, [slot]: item };
+    if (validateDay(revised, date).feasible) {
+      return {
+        days: days.map((day, i) => i === index ? revised : day),
+        previous: current[slot],
+        replacement: item,
+      };
+    }
+  }
+  return null;
 }
 
 export function estimateBudget(city: City, days: number, travellers: number) {

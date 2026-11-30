@@ -271,9 +271,52 @@ Coverage is 22 of 36 stops with at least one supported claim. Sourcing a place o
 leaves its other details unconfirmed unless the source entry explicitly covers them.
 M1-1 remains open against the backlog's full-coverage target.
 
+## 2026-11-29 — M1-1 evidence follow-up
+
+Started `hermes/synodos-m1-1` from fetched `origin/main` at
+`75876bdb90c98bacccd85a8312d447199380f65f` in a fresh clone. That base includes
+the stable IDs, original v1 title lookup and Belém closure regression from PR #1.
+The archived recovery branch uses different stop IDs and labels curated scheduling
+assumptions as evidence. This follow-up keeps the existing IDs and scoped source model.
+
+Added claim-level sources for eight existing stops in Lisbon, Bali and Paris.
+The planner identifies which fact each link supports and which details need
+confirmation. Saves with IDs now resolve by city, slot and ID after a display-title
+change. Pre-ID saves still resolve by title, and an unrecognized ID or legacy title
+still triggers the planner's restore message. The browser smoke test exercises the
+LX Factory source and the neighboring Alfama stop's unknown state.
+
+| Command | Result |
+|---|---|
+| `npm.cmd ci` on the fresh checkout | Exit 0. Installed the locked dependencies. |
+| `npm.cmd run verify` on the base | Exit 0. Typecheck, lint, 39 tests, production build and artifact checks passed. |
+| `npm.cmd run verify` with the follow-up | Exit 0. Typecheck, lint, 40 tests, production build and artifact checks passed. |
+| `npm.cmd run validate:matrix` | Exit 0. 196 combinations, 476 days, 476 rebuilds, zero hard conflicts, duplicates or incomplete builds. Matrix hash remains `f85b4f30002cb31f6ee94a6c05e86a143fa7816efc48d855426291c18eca22dd`. |
+| `npm.cmd run test:e2e` | Exit 0. Browser smoke test passed. |
+| `npm.cmd run verify:variants` | Exit 0. Root and `/synodos` export and artifact checks passed. |
+
+A catalog query via `node --import tsx --input-type=commonjs` counted 30 of 36 stops
+with at least one sourced claim. M1-1 remains open against the full-coverage target:
+
+| City | Sourced stops | Remaining gaps |
+|---|---:|---|
+| Tokyo | 8 / 9 | Onsen and early night needs a specific bathhouse. |
+| Lisbon | 8 / 9 | Alfama market breakfast needs a named market or vendor. |
+| Bali | 7 / 9 | Scooter to a hidden beach needs a destination and route. Beach club sunset needs a named club. |
+| Paris | 7 / 9 | Boulangerie breakfast and Natural wine bar each need a named venue. |
+
+Prior ledger baseline (22 of 36), retained for comparison:
+
 | City | Sourced | Stops with unknown evidence |
 |---|---:|---|
 | Tokyo | 8 of 9 | Onsen and early night |
 | Lisbon | 5 of 9 | Alfama market breakfast, LX Factory browse, Fado in Mouraria, Bairro Alto rooftop |
 | Bali | 4 of 9 | Ubud morning market, Sunrise surf lesson, Scooter to a hidden beach, Canggu café afternoon, Beach club sunset |
 | Paris | 5 of 9 | Boulangerie breakfast, One museum, properly, Natural wine bar, Jazz cellar in Saint-Germain |
+
+## 2026-11-30 — Review the evidence ledger and replace one disrupted stop
+
+- Reviewed the eight new source claims at PR #2. The Musée d’Orsay page blocked this review with HTTP 403, so its entry now points to the Paris tourism office's verified visitor listing with medium confidence. The other links support the named options; they do not establish availability or every detail in the itinerary. Coverage remains 30/36, with the six missing stops explicitly unknown.
+- The planner can replace a selected stop with an unused candidate in the same slot. It validates the entire revised day using the trip date, curated hours and transfer estimates. Every other stop stays put. The planner shows the changed USD stop estimate or explains that no alternative fits.
+- Saved plans preserve the start date. Legacy saves without a date still restore, and stable IDs still resolve renamed stops to the current catalog.
+- `npm.cmd run verify` passed typecheck, lint, 42 unit tests, static build and export checks. `npm.cmd run validate:matrix` passed 196 combinations and 476 existing rebuilds with zero hard conflicts. `npm.cmd run test:e2e` passed the Monday Belém replacement, unchanged surrounding stops, dated reload and overflow checks at 375, 768 and 1440 px. `npm.cmd run verify:variants` passed both exports.

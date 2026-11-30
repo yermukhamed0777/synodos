@@ -121,17 +121,19 @@ Gate: `P1-1` and `P1-2` were **re-authorised 2026-11-26** and are now `DONE (202
 ## Midterm
 
 - [ ] **`M1-1` — Per-stop verification ledger.** `OPEN`
-  - Implemented on the review branch: stable stop IDs, a stop-level evidence ledger, explicit unknown states and v1 save recovery. The real-catalog test checks ID coverage, and Belém's Monday-closure test exercises title-independent lookup.
-  - Evidence coverage is 22 of 36 stops. See the November 29 entry in `progress.md` for the remaining stops by city.
+  - The planner has stable stop IDs, a stop-level evidence ledger, explicit unknown states and v1 save recovery. The real-catalog test checks ID coverage, and Belém's Monday-closure test exercises title-independent lookup.
+  - Evidence coverage is 30 of 36 stops. See the November 29 evidence follow-up in `progress.md` for the six remaining stops by city.
   - Exit: all items carry `source`, `checkedAt` and confidence. Each source must identify the claim it supports.
 
 - [ ] **`M1-2` — Hard-constraint solver with per-day dates and timezones.** `OPEN`
   - Surface: `lib/feasibility.ts:27,61-66,68-119,121-128`; `docs/REVISED_PLAN.md:7,24,77,90`.
   - Exit: closed venues block a day; timezones handled per city; no seasonal/holiday claim remains undocumented; test matrix covers 4 cities × 7 weekdays.
+  - Delivered slice: **Replace stop** validates the selected day against its calendar date and estimated transfers, avoids stops used elsewhere, and preserves every other stop. Saved plans retain their date and pre-date v1 saves still restore. Broader seasonal and holiday coverage remains open.
 
 - [ ] **`M1-3` — Budget truth: input constrains plan, prices display honestly.** `OPEN`
   - Surface: `Planner.tsx:28,45-56,165,319`, `lib/itineraries.ts:192-215`, `docs/REVISED_PLAN.md:36`.
   - Exit: an over-budget plan is flagged in the UI; category sums equal the headline total; no FX mislabelling.
+  - Replace stop shows the old and new USD stop estimates. The city budget estimate remains separate from those stop prices.
 
 - [ ] **`M1-4` — Consent, retention and deletion for waitlist data.** `OPEN`
   - Surface: `WaitlistForm.tsx:7,34,79-82`, `docs/PRODUCT_RESEARCH.md:79-90` (none implemented).

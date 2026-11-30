@@ -13,6 +13,11 @@ same inputs are captured as deterministic fixtures by `npm run walkthrough` and 
 [`docs/WALKTHROUGH.md`](docs/WALKTHROUGH.md). The canonical origin is
 https://yermukhamed0777.github.io/synodos/.
 
+If a stop becomes unavailable, use **Replace stop** on its card. Synodos looks for an unused
+alternative in that time slot and checks the whole day against curated hours and transfer
+estimates. The other stops stay in place. Each successful replacement shows the change in
+estimated USD stop cost. Confirm availability and actual prices yourself.
+
 ## Stack
 
 - Next.js 16.4.6 (App Router, static export), React 19, TypeScript
