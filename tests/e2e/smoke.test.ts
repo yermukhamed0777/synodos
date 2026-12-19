@@ -57,7 +57,8 @@ test('built site, planner and privacy page work in a real browser', async (t) =>
   const titles = await page.locator('.plan-slot strong').allTextContents();
   assert.equal(new Set(titles).size, titles.length, 'planner repeated a stop');
   const price = await page.locator('.plan-tags em').first().textContent();
-  assert.ok(price?.includes('USD'), `unexpected price label: ${price}`);
+  assert.match(price ?? '', /^Estimated \$\d+ USD$/);
+  assert.equal(await page.getByRole('group', { name: /^Evidence for / }).count(), titles.length);
   assert.ok(await page.locator('.feasibility').isVisible());
   assert.equal(await page.locator('.stop-evidence').count(), titles.length);
   const checked = page.locator('.stop-evidence').filter({ hasText: 'Meiji Jingu' });

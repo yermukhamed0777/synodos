@@ -420,12 +420,12 @@ export function Planner() {
                           <div className="plan-tags">
                             {item.tags.map((t) => <span key={t}>{t}</span>)}
                             <a className="plan-map" href={mapLink(result.city, item)} target="_blank" rel="noreferrer">Map ↗</a>
-                            <em>~${item.price} USD</em>
+                            <em>Estimated ${item.price} USD</em>
                             <button type="button" className="plan-rebuild" aria-label={`Replace ${item.title} on day ${day.day}`} onClick={() => repairStop(day.day - 1, slot)}>
                               Replace stop
                             </button>
                           </div>
-                          <p className="stop-evidence">
+                          <div className="stop-evidence" role="group" aria-label={`Evidence for ${item.title}`}>
                             {evidence.status === 'sourced' ? (
                               <>
                                 <a href={evidence.source.url} target="_blank" rel="noreferrer">{evidence.source.name}</a>
@@ -433,7 +433,7 @@ export function Planner() {
                                 {' · '}{evidence.confidence} confidence. {evidence.supports}
                               </>
                             ) : 'Stop evidence unknown. Scheduling uses a curated estimate.'}
-                          </p>
+                          </div>
                         </div>
                       </div>
                     );

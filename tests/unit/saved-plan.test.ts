@@ -72,3 +72,22 @@ test('a payload with an unknown stop or bad traveller count is rejected', () => 
   const invalidDate = { ...JSON.parse(serializeSavedPlan(plan)), startDate: '2026-02-30' };
   assert.equal(parseSavedPlan(JSON.stringify(invalidDate)), null);
 });
+
+test('alternate ledger IDs restore canonical stops and upgrade on the next save', () => {
+  const saved = JSON.parse(serializeSavedPlan(plan));
+  delete saved.startDate;
+  saved.days[0].morning = { id: 'tokyo-meiji-jingu', title: 'Old title', price: 999 };
+  const restored = parseSavedPlan(JSON.stringify(saved));
+  assert.ok(restored);
+  assert.equal(restored.days[0].morning, city.items.find((item) => item.id === 'meiji-jingu-forest-walk'));
+  assert.equal(restored.startDate, undefined);
+  assert.equal(JSON.parse(serializeSavedPlan(restored)).days[0].morning.id, 'meiji-jingu-forest-walk');
+});
+
+test('ID aliases cannot bypass city or slot checks or fall back to a valid title', () => {
+  const saved = JSON.parse(serializeSavedPlan(plan));
+  for (const id of ['lisbon-alfama-market', 'tokyo-onsen', 'tokyo-missing', null, ['tokyo-meiji-jingu']]) {
+    saved.days[0].morning.id = id;
+    assert.equal(parseSavedPlan(JSON.stringify(saved)), null);
+  }
+});

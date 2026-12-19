@@ -422,7 +422,7 @@ h1, h2, h3, p { margin-top: 0; }
 .plan-slot-label { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); padding-top: 3px; }
 .plan-slot-label em { display: block; margin-top: 5px; font-style: normal; font-family: var(--font-mono); font-size: 9px; letter-spacing: 0; text-transform: none; color: #8f8899; }
 .plan-slot strong { display: block; font-size: 14px; }
-.plan-slot p { margin: 4px 0 8px; font-size: 12px; line-height: 1.55; color: #b9b3c2; }
+.plan-slot p, .plan-slot .stop-evidence { margin: 4px 0 8px; font-size: 12px; line-height: 1.55; color: #b9b3c2; }
 .plan-tags { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .plan-tags span { font-size: 9px; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 7px; border-radius: 999px; border: 1px solid var(--line-strong); color: #c9c3d2; }
 .plan-tags em { margin-left: auto; font-style: normal; font-family: var(--font-mono); font-size: 10px; color: var(--text-muted); }

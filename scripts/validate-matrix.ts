@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import {
   budgetBreakdown,
   buildItineraryWithStatus,
@@ -166,4 +167,4 @@ function main() {
   }
 }
 
-if (process.argv[1] && import.meta.url.endsWith(process.argv[1].replaceAll('\\', '/'))) main();
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) main();
